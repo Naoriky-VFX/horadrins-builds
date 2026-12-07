@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Builds · DIABLO 4 HORADRINS</title>
+<meta name="description" content="Grimório de builds do grupo DIABLO 4 HORADRINS: tier list, builds e vídeos da temporada atual, mantido pelo Geralt.">
+<meta property="og:title" content="Builds · DIABLO 4 HORADRINS"><meta property="og:image" content="https://naoriky-vfx.github.io/horadrins-builds/img/lilith.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: o grimório do clã, sombrio e solene, mas fácil de usar no celular no meio da partida
+   IDEA: um livro de builds dos Horadrins, com a Lilith guardando a capa e um capítulo por site
+   PICTURE: a arte oficial da Lilith em destaque no topo; miniaturas dos vídeos nos cartões
+   COLOUR and TYPE: preto de cinza, vermelho-sangue, ouro velho e osso; Cinzel + Source Sans 3
+   LAYOUT: capa com busca, barra de filtros, capítulos por site separados por tier, cartões */
+:root{--bg:#0b0707;--pn:#160e0d;--pn2:#1f1412;--ln:#3b2420;--ink:#efe3cf;--mut:#b29f8a;--au:#d4a959;--rd:#c3161f;--em:#ff5a2c;--ok:#8fbf6a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg) url(img/nuvens.jpg) center top/cover fixed;color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(11,7,7,.35),rgba(11,7,7,.92) 60%);pointer-events:none;z-index:-1}
+a{color:inherit}
+.capa{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;padding:0 max(5vw,16px) clamp(28px,5vw,56px);
+  background:url(img/lilith.jpg) center 22%/cover no-repeat;isolation:isolate}
+.capa::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(11,7,7,.15) 0%,rgba(11,7,7,.25) 45%,rgba(11,7,7,.88) 78%,var(--bg) 100%),
+  radial-gradient(ellipse at 50% 35%,transparent 30%,rgba(11,7,7,.65) 85%)}
+.capa .in{width:100%;max-width:1240px;margin:0 auto;text-align:center}
+.kick{font:700 13px/1 "Source Sans 3";letter-spacing:.32em;text-transform:uppercase;color:var(--au);margin-bottom:14px;text-shadow:0 2px 8px #000}
+h1{font:900 clamp(34px,7.2vw,86px)/1 Cinzel,serif;margin:0;letter-spacing:.04em;color:#f4e6cc;
+  text-shadow:0 0 22px rgba(195,22,31,.75),0 4px 18px #000;text-wrap:balance}
+.sub{margin:14px auto 0;color:#e2d2b8;font-size:clamp(15px,2vw,18px);max-width:60ch;text-shadow:0 2px 10px #000}
+.busca{margin:26px auto 0;max-width:680px;position:relative}
+.busca input{width:100%;min-height:58px;padding:0 20px 0 54px;font:600 17px "Source Sans 3";color:var(--ink);background:rgba(15,9,8,.82);
+  border:1px solid #6b3a2c;border-radius:999px;outline:none;box-shadow:0 10px 40px rgba(0,0,0,.6),inset 0 0 0 1px rgba(212,169,89,.08);backdrop-filter:blur(6px)}
+.busca input:focus{border-color:var(--au);box-shadow:0 0 0 3px rgba(212,169,89,.25),0 10px 40px rgba(0,0,0,.6)}
+.busca svg{position:absolute;z-index:1;pointer-events:none;left:20px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--au)}
+.nums{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.nums span{background:rgba(15,9,8,.75);border:1px solid var(--ln);border-radius:999px;padding:6px 14px;font-size:14px;color:#e6d6bd}
+.nums b{color:var(--au)}
+.barra{position:sticky;top:0;z-index:5;background:rgba(11,7,7,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.barra .in{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;flex-direction:column;gap:8px}
+.linha{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.linha::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:var(--pn);color:var(--ink);
+  font:600 15px "Source Sans 3";cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,#d92a2a,#8e0f15);border-color:#e24a3a;color:#fff;box-shadow:0 0 14px rgba(195,22,31,.45)}
+.chip.t[aria-pressed=true]{background:linear-gradient(180deg,#e6c27a,#a77a2e);border-color:var(--au);color:#1a0f08}
+.chip:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--au);outline-offset:2px}
+.sep{flex:none;width:1px;background:var(--ln);margin:6px 2px}
+main{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px) 60px}
+.cap{margin-top:38px}
+.cap h2{font:700 clamp(24px,3.4vw,34px)/1.1 Cinzel,serif;color:var(--au);margin:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cap h2 small{font:600 15px "Source Sans 3";color:var(--mut)}
+.cap .desc{color:var(--mut);margin:6px 0 0;max-width:72ch}
+.orn{height:14px;margin:12px 0 6px;background:linear-gradient(90deg,transparent,var(--rd) 20%,var(--au) 50%,var(--rd) 80%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) center/100% 1px no-repeat,radial-gradient(circle,#000 3px,transparent 4px) center/14px 14px no-repeat;mask:linear-gradient(#000 0 0) center/100% 1px no-repeat,radial-gradient(circle,#000 3px,transparent 4px) center/14px 14px no-repeat}
+.tierh{display:flex;align-items:center;gap:10px;margin:22px 0 12px;font:700 18px Cinzel,serif;color:var(--ink)}
+.tb{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:8px;font:900 20px Cinzel,serif;color:#1a0f08;flex:none}
+.tS{background:linear-gradient(180deg,#ff8a5c,#d1381f);color:#fff;box-shadow:0 0 14px rgba(255,90,44,.5)}
+.tA{background:linear-gradient(180deg,#f0cf86,#b58a3a)}.tB{background:linear-gradient(180deg,#c9d18d,#8b9550)}
+.tC,.tD{background:linear-gradient(180deg,#9a8d80,#5e544b);color:#fff}.tX{background:#2b1d19;color:var(--mut);font-size:13px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--pn2),var(--pn));border:1px solid var(--ln);border-radius:12px;overflow:hidden;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);border-color:#7a3a2b;box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 0 1px rgba(195,22,31,.25)}
+.mini{position:relative;aspect-ratio:16/9;background:#140b0a;display:block;overflow:hidden}
+.mini img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) contrast(1.05)}
+.mini .play{position:absolute;inset:0;display:grid;place-items:center}
+.mini .play span{width:58px;height:40px;border-radius:10px;background:rgba(195,22,31,.92);display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.6)}
+.mini .play span::before{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.mini.vazia{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3a1512,#120807 70%)}
+.mini.vazia b{font:900 46px Cinzel,serif;color:rgba(212,169,89,.35)}
+.mini.vazia em{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:600 12px "Source Sans 3";font-style:normal;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.mini .tierm{position:absolute;top:8px;left:8px;width:32px;height:32px;font-size:17px}
+.corpo{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.corpo h3{margin:0;font:700 17px/1.25 "Source Sans 3";color:#f6ead6}
+.meta{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px}
+.meta .site{color:var(--au);font-weight:600}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.vars a{font-size:13px;text-decoration:none;border:1px solid var(--ln);border-radius:6px;padding:3px 8px;color:#e6d6bd;background:#1a100e}
+.vars a:hover{border-color:var(--au);color:var(--au)}
+.vars a.agora{border-color:#e24a3a;color:#ffb39e}
+.acoes{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:8px;text-decoration:none;font:700 15px "Source Sans 3"}
+.btn.prim{background:linear-gradient(180deg,#2a1a16,#1c110f);border:1px solid #6b3a2c;color:var(--ink)}
+.btn.vid{background:linear-gradient(180deg,#d92a2a,#8e0f15);border:1px solid #e24a3a;color:#fff}
+.btn.sem{background:transparent;border:1px dashed var(--ln);color:var(--mut);font-weight:600;cursor:default}
+.vazio{margin:40px auto;text-align:center;color:var(--mut);max-width:50ch}
+.vazio b{display:block;font:700 22px Cinzel,serif;color:var(--au);margin-bottom:6px}
+footer{border-top:1px solid var(--ln);padding:26px max(5vw,16px) 40px;text-align:center;color:var(--mut);font-size:14px}
+footer b{color:var(--au);font-family:Cinzel,serif}
+@media(max-width:600px){.grade{grid-template-columns:minmax(0,1fr)}.capa{min-height:68vh;background-position:center 15%}.chip{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style></head><body>
+
+<header class="capa">
+  <div class="in">
+    <div class="kick">Grimório de builds dos Horadrins</div>
+    <h1>DIABLO 4 HORADRINS</h1>
+    <p class="sub" id="sub">As builds da temporada atual, separadas por site e por tier, com os vídeos dos criadores.</p>
+    <div class="busca">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Procure build, classe ou criador (ex.: flurry, bárbaro, rob)" aria-label="Procurar build" autocomplete="off">
+    </div>
+    <div class="nums" id="nums"></div>
+  </div>
+</header>
+
+<nav class="barra" aria-label="Filtros">
+  <div class="in">
+    <div class="linha" id="fsite"></div>
+    <div class="linha" id="fcls"></div>
+  </div>
+</nav>
+
+<main id="main"><div class="vazio"><b>Abrindo o grimório…</b>carregando as builds.</div></main>
+
+<footer>Mantido pelo <b>Geralt</b> para o grupo DIABLO 4 HORADRINS · dados de D4Builds, Maxroll, D4Guides e InfinityBuilds · atualizado sozinho a cada 12 horas.</footer>
+
+<script>
+{
+const SITES={d4builds:['D4Builds','Tier list e builds do Rob2628 e de outros criadores. Cada build pode ter variações, cada uma com o seu vídeo.'],
+  maxroll:['Maxroll','Guias completos do Maxroll, com tier de endgame e, quando tem, a nota de push.'],
+  infinitybuilds:['InfinityBuilds','Builds dos criadores do InfinityBuilds, como o Mekuna, com vídeo quando o criador gravou.'],
+  d4guides:['D4Guides','Guias do D4Guides por classe e tier.']};
+const ORDEM=['d4builds','maxroll','infinitybuilds','d4guides'];
+const CLS={Barbarian:'Bárbaro',Druid:'Druida',Necromancer:'Necromante',Rogue:'Ladino',Sorcerer:'Feiticeiro',Spiritborn:'Spiritborn',Paladin:'Paladino',Warlock:'Bruxo'};
+const TIERS=['S','A','B','C','D',''];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sem=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const yt=id=>'https://www.youtube.com/watch?v='+encodeURIComponent(id);
+let D=[],site='todos',cls='todas',so='';
+const q=document.getElementById('q'),main=document.getElementById('main');
+function lerHash(){const h=location.hash.slice(1);site=(h&&SITES[h])?h:'todos'}
+function filtros(){
+  const cont=s=>D.filter(i=>s==='todos'||i.s===s).length;
+  document.getElementById('fsite').innerHTML=['todos',...ORDEM].map(s=>`<button class="chip" data-s="${s}" aria-pressed="${s===site}">${s==='todos'?'Todos os sites':SITES[s][0]} · ${cont(s)}</button>`).join('');
+  const cs=Object.keys(CLS).filter(c=>D.some(i=>i.c===c));
+  document.getElementById('fcls').innerHTML=`<button class="chip" data-c="todas" aria-pressed="${cls==='todas'}">Todas as classes</button>`+cs.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${cls===c}">${CLS[c]}</button>`).join('')
+    +'<span class="sep"></span>'+['S','A','B'].map(t=>`<button class="chip t" data-t="${t}" aria-pressed="${so===t}">Tier ${t}</button>`).join('')
+    +`<button class="chip t" data-t="v" aria-pressed="${so==='v'}">▶ Só com vídeo</button>`;
+}
+function bate(i,k){if(!k)return true;return sem([i.n,i.c,CLS[i.c],i.a,SITES[i.s][0],i.t&&'tier '+i.t,(i.v||[]).map(v=>v[0]).join(' ')].join(' ')).includes(k)}
+function card(i){
+  const vids=(i.v||[]).filter(v=>v[1]);const agora=(i.v||[]).find(v=>/currently play|jogando agora/i.test(v[0]));
+  const pri=(agora&&agora[1]?agora:vids[0]);const link=(agora&&agora[2])||i.u;
+  const tier=i.t?`<span class="tb tierm t${i.t}">${i.t}</span>`:'';
+  const mini=pri?`<a class="mini" href="${esc(yt(pri[1]))}" target="_blank" rel="noopener" aria-label="Ver o vídeo de ${esc(i.n)}"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(pri[1])}/mqdefault.jpg" alt="">${tier}<span class="play"><span></span></span></a>`
+    :`<div class="mini vazia"><b>${esc((CLS[i.c]||i.c||'?').slice(0,1))}</b>${tier}<em>Sem vídeo</em></div>`;
+  const vars=(i.s==='d4builds'&&(i.v||[]).length>1)?`<div class="vars">${i.v.map(v=>`<a class="${/currently play/i.test(v[0])?'agora':''}" href="${esc(v[2])}" target="_blank" rel="noopener">${esc(v[0].replace(/\(Currently Play\w*\)/i,'(jogando agora)'))}${v[1]?' ▶':''}</a>`).join('')}</div>`:'';
+  const extra=[i.p&&'push '+i.p,i.l&&'leveling '+i.l].filter(Boolean).join(' · ');
+  return `<article class="card">${mini}<div class="corpo"><h3>${esc(i.n)}</h3>
+    <div class="meta"><span class="site">${esc(SITES[i.s][0])}</span><span>${esc(CLS[i.c]||i.c||'')}</span>${i.a?`<span>por ${esc(i.a)}</span>`:''}${extra?`<span>${esc(extra)}</span>`:''}</div>${vars}
+    <div class="acoes"><a class="btn prim" href="${esc(link)}" target="_blank" rel="noopener">Abrir build</a>${pri?`<a class="btn vid" href="${esc(yt(pri[1]))}" target="_blank" rel="noopener">▶ Vídeo</a>`:'<span class="btn sem">Sem vídeo</span>'}</div></div></article>`;
+}
+function desenhar(){
+  filtros();
+  const k=sem(q.value.trim());
+  const it=D.filter(i=>(site==='todos'||i.s===site)&&(cls==='todas'||i.c===cls)&&(!so||(so==='v'?(i.v||[]).some(v=>v[1]):i.t===so))&&bate(i,k));
+  if(!it.length){main.innerHTML='<div class="vazio"><b>Nada encontrado</b>Tente outro nome de build, outra classe ou tire um filtro.</div>';return}
+  main.innerHTML=ORDEM.filter(s=>it.some(i=>i.s===s)).map(s=>{const da=it.filter(i=>i.s===s);
+    return `<section class="cap" id="cap-${s}"><h2>${SITES[s][0]} <small>${da.length} builds · ${da.filter(i=>(i.v||[]).some(v=>v[1])).length} com vídeo</small></h2><p class="desc">${SITES[s][1]}</p><div class="orn"></div>`
+      +TIERS.filter(t=>da.some(i=>(i.t||'')===t)).map(t=>`<div class="tierh"><span class="tb t${t||'X'}">${t||'–'}</span>${t?'Tier '+t:'Sem tier nesta temporada'}</div><div class="grade">${da.filter(i=>(i.t||'')===t).map(card).join('')}</div>`).join('')
+      +'</section>'}).join('');
+}
+document.querySelector('.barra').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  if(b.dataset.s){site=b.dataset.s;history.replaceState(null,'',site==='todos'?location.pathname:'#'+site)}
+  if(b.dataset.c)cls=b.dataset.c;
+  if(b.dataset.t)so=(so===b.dataset.t?'':b.dataset.t);
+  desenhar();});
+let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(desenhar,120)});
+addEventListener('hashchange',()=>{lerHash();desenhar()});
+lerHash();
+fetch('dados.json').then(r=>r.json()).then(j=>{
+  D=j.itens||[];
+  const vid=D.filter(i=>(i.v||[]).some(v=>v[1])).length;
+  document.getElementById('sub').textContent=`Temporada ${j.temporada||'atual'} · ${D.length} builds de 4 sites, separadas por site e por tier, com os vídeos dos criadores.`;
+  document.getElementById('nums').innerHTML=`<span><b>${D.length}</b> builds</span><span><b>${vid}</b> com vídeo</span><span>Atualizado em <b>${esc(j.atualizado||'')}</b></span>`;
+  desenhar();
+}).catch(()=>{main.innerHTML='<div class="vazio"><b>O grimório não abriu</b>Tente de novo em instantes.</div>'});
+}
+</script>
+</body></html>
