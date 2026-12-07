@@ -96,6 +96,10 @@ footer b{color:var(--au);font-family:Cinzel,serif}
 .gbusca .btn{flex:none;min-width:280px;padding:0 18px;border:0;cursor:pointer}
 .gbusca .btn:disabled{opacity:.6;cursor:wait}
 .gmsg{color:var(--mut);margin:6px 0 14px;min-height:1.3em;font-size:15px}
+.selo.en{background:#1d2a3a;color:#cfe2ff}
+.selo.grupo{background:linear-gradient(180deg,#e0b65c,#9a7326);color:#1a0f08}
+.dur{position:absolute;right:8px;bottom:8px;padding:2px 7px;border-radius:5px;background:rgba(0,0,0,.82);color:#fff;font:700 13px "Source Sans 3"}
+.ysub{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 @media(max-width:600px){.grade{grid-template-columns:minmax(0,1fr)}.capa{min-height:68vh;background-position:center 15%}.chip{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style></head><body>
@@ -123,7 +127,7 @@ footer b{color:var(--au);font-family:Cinzel,serif}
 
 <main id="main"><div class="vazio"><b>Abrindo o grimório…</b>carregando as builds.</div></main>
 
-<footer>Mantido pelo <b>Geralt</b> para o grupo DIABLO 4 HORADRINS · dados de D4Builds, Maxroll, D4Guides e InfinityBuilds · glitchs do YouTube (SliverOfTime, TheBugWarrior) e do Bilibili · atualizado sozinho.</footer>
+<footer>Mantido pelo <b>Geralt</b> para o grupo DIABLO 4 HORADRINS · dados de D4Builds, Maxroll, D4Guides e InfinityBuilds · glitchs do YouTube (SliverOfTime, TheBugWarrior) e do Bilibili · vídeos do YouTube por tema · atualizado sozinho.</footer>
 
 <script>
 {
@@ -139,16 +143,21 @@ const sem=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
 const yt=id=>'https://www.youtube.com/watch?v='+encodeURIComponent(id);
 let D=[],site='todos',cls='todas',so='';
 let view='builds',G=null,gSel='diablo_4',gQ='',gRes=null,gMsg='';
+let Y=null,yCat='builds',ySel='diablo_4',yJ='',yX='',yRes=null,yMsg='';const yCache={};
+const YCATS=[['builds','⚔ Builds'],['tutoriais','📘 Tutoriais'],['dicas','💡 Dicas'],['glitchs','🐞 Glitchs']];
 const API=location.hostname.endsWith('github.io')?'https://geralt.programer.site':'';          // no GitHub a busca ao vivo vem do PC do Geralt
 const dd=d=>d?String(d).split('-').reverse().slice(0,2).join('/'):'';
 const mil=n=>n>=10000?Math.round(n/1000)+' mil':n>=1000?(n/1000).toFixed(1).replace('.',',')+' mil':String(n);
 const q=document.getElementById('q'),main=document.getElementById('main');
-function lerHash(){const h=location.hash.slice(1);view=(h==='glitchs'||h==='chineses')?'glitchs':'builds';site=(h&&SITES[h])?h:'todos'}
+function lerHash(){const h=location.hash.slice(1);view=(h==='glitchs'||h==='chineses')?'glitchs':h.startsWith('youtube')?'youtube':'builds';site=(h&&SITES[h])?h:'todos';
+  const c=h.split('-')[1];if(view==='youtube'&&YCATS.some(x=>x[0]===c))yCat=c}
 function filtros(){
-  document.getElementById('fview').innerHTML=[['builds','⚔ Builds'],['glitchs','🐞 Glitchs']].map(v=>`<button class="chip" data-v="${v[0]}" aria-pressed="${v[0]===view}">${v[1]}</button>`).join('');
-  document.getElementById('fsite').hidden=document.getElementById('fcls').hidden=view==='glitchs';
-  document.querySelector('.busca').hidden=view==='glitchs';
-  if(view==='glitchs')return;
+  const vs=[['builds','⚔ Builds'],['glitchs','🐞 Glitchs']];if(!(Y&&Y.ativo===false))vs.push(['youtube','▶ YouTube']);
+  document.getElementById('fview').innerHTML=vs.map(v=>`<button class="chip" data-v="${v[0]}" aria-pressed="${v[0]===view}">${v[1]}</button>`).join('');
+  const fora=view!=='builds';
+  document.getElementById('fsite').hidden=document.getElementById('fcls').hidden=fora;
+  document.querySelector('.busca').hidden=fora;
+  if(fora)return;
   const cont=s=>D.filter(i=>s==='todos'||i.s===s).length;
   document.getElementById('fsite').innerHTML=['todos',...ORDEM].map(s=>`<button class="chip" data-s="${s}" aria-pressed="${s===site}">${s==='todos'?'Todos os sites':SITES[s][0]} · ${cont(s)}</button>`).join('');
   const cs=Object.keys(CLS).filter(c=>D.some(i=>i.c===c));
@@ -220,7 +229,56 @@ async function buscarG(){
   }
   desenharG();
 }
+function cardY(x){
+  const sel=x.antigo?'<span class="selo guia">ANTIGO</span>':x.en?'<span class="selo en">EM INGLÊS</span>':x.grupo?'<span class="selo grupo">★ DO GRUPO</span>':'';
+  return `<article class="card"><a class="mini" href="${esc(x.u)}" target="_blank" rel="noopener" aria-label="Ver o vídeo"><img loading="lazy" src="${esc(x.i)}" alt="" onerror="this.remove()">${sel}${x.dur?`<span class="dur">${esc(x.dur)}</span>`:''}<span class="play"><span></span></span></a>
+    <div class="corpo"><h3>${esc(x.t)}</h3>
+    <div class="meta"><span class="site">${esc(x.c)}</span>${x.quando?`<span>${esc(x.quando)}</span>`:''}${x.views?`<span>${esc(x.views)}</span>`:''}</div>
+    <div class="acoes"><a class="btn vid" href="${esc(x.u)}" target="_blank" rel="noopener">▶ Ver no YouTube</a></div></div></article>`;
+}
+const yNome=()=>{const j=((Y&&Y.jogos)||[]).find(x=>x.id===ySel);return ySel==='_outro'?(yJ.trim()||'outro jogo'):(j?j.nome:'Diablo 4')};
+const yGuardado=()=>ySel==='diablo_4'&&!yX.trim()&&Y&&Y.cats&&Y.cats[yCat]&&Y.cats[yCat].length;
+function desenharY(){
+  filtros();
+  const jogos=(Y&&Y.jogos&&Y.jogos.length)?Y.jogos:[{id:'diablo_4',nome:'Diablo 4'}];
+  const cat=YCATS.find(c=>c[0]===yCat);
+  const itens=yRes?yRes.itens:(yGuardado()?Y.cats[yCat]:null);
+  const msg=yMsg||(yRes?'':(yGuardado()?'Lista guardada em '+Y.atualizado+'. Clique em buscar para atualizar agora.':'Clique em buscar.'));
+  main.innerHTML=`<section class="cap" id="youtube"><h2>YouTube <small>${esc(cat[1].slice(2))} · ${esc(yNome())}</small></h2>
+    <p class="desc">Vídeos em português primeiro (inglês só para completar, marcado). Os da temporada atual vêm primeiro; os velhos vêm marcados ANTIGO. ★ = canal que o grupo já usa.</p><div class="orn"></div>
+    <div class="ysub">${YCATS.map(c=>`<button class="chip" data-y="${c[0]}" aria-pressed="${c[0]===yCat}">${c[1]}</button>`).join('')}</div>
+    <div class="gbusca"><select id="yjogo" aria-label="Jogo">${jogos.map(j=>`<option value="${esc(j.id)}"${j.id===ySel?' selected':''}>${esc(j.nome)}</option>`).join('')}<option value="_outro"${ySel==='_outro'?' selected':''}>Outro jogo…</option></select>
+    <input id="yj" placeholder="nome do jogo" maxlength="40" value="${esc(yJ)}"${ySel==='_outro'?'':' hidden'}>
+    <input id="yx" placeholder="refinar (ex.: bruxo, pit, farm de ouro)" maxlength="40" value="${esc(yX)}">
+    <button class="btn vid" id="ybtn">🔎 Buscar ${esc(cat[1].slice(2).toLowerCase())} de ${esc(yNome())}</button></div>
+    <div class="gmsg" id="ymsg">${esc(msg)}</div>
+    <div class="grade">${itens?(itens.map(cardY).join('')||'<div class="vazio"><b>Nada achado</b>Tente refinar de outro jeito.</div>'):''}</div></section>`;
+  main.querySelector('.ysub').onclick=e=>{const b=e.target.closest('[data-y]');if(!b)return;yCat=b.dataset.y;history.replaceState(null,'','#youtube-'+yCat);yRes=null;yMsg='';
+    if(yGuardado())desenharY();else buscarY()};
+  const sel=document.getElementById('yjogo'),ji=document.getElementById('yj'),xi=document.getElementById('yx');
+  sel.onchange=()=>{ySel=sel.value;yRes=null;yMsg='';desenharY();if(ySel==='_outro')document.getElementById('yj').focus()};
+  ji.oninput=()=>{yJ=ji.value};xi.oninput=()=>{yX=xi.value};
+  ji.onkeydown=xi.onkeydown=e=>{if(e.key==='Enter')buscarY()};
+  document.getElementById('ybtn').onclick=buscarY;
+}
+async function buscarY(){
+  if(ySel==='_outro'&&!yJ.trim()){yMsg='Digite o nome do jogo.';return desenharY()}
+  const jogo=ySel==='_outro'?'':ySel,qq=ySel==='_outro'?yJ.trim():yX.trim(),k=[yCat,jogo,qq].join('|');
+  const b=document.getElementById('ybtn');if(b){b.disabled=true;b.textContent='Buscando no YouTube…'}
+  try{
+    let j=yCache[k];
+    if(!j){const r=await fetch(`${API}/builds/youtube?cat=${yCat}&jogo=${encodeURIComponent(jogo)}&q=${encodeURIComponent(qq)}`,{cache:'no-store'});
+      j=await r.json();if(!j.ok)throw new Error(j.erro||'erro');yCache[k]=j}
+    yRes=j;yMsg=`${j.itens.length} vídeo${j.itens.length===1?'':'s'} de ${j.jogo}${j.temporada?' (temporada '+j.temporada+')':''}, buscados agora.`;
+  }catch(e){
+    yRes=null;
+    yMsg=(yGuardado()?'O PC do Geralt está fora do ar agora: mostrando a última lista guardada ('+Y.atualizado+').':'A busca ao vivo só funciona com o PC do Geralt ligado. Tente de novo mais tarde.')
+      +(e.message&&!/fetch|Failed|erro|JSON/i.test(e.message)?' ('+e.message+')':'');
+  }
+  desenharY();
+}
 function desenhar(){
+  if(view==='youtube')return desenharY();
   if(view==='glitchs')return desenharG();
   filtros();
   const k=sem(q.value.trim());
@@ -232,7 +290,7 @@ function desenhar(){
       +'</section>'}).join('');
 }
 document.querySelector('.barra').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
-  if(b.dataset.v){view=b.dataset.v;history.replaceState(null,'',view==='glitchs'?'#glitchs':location.pathname)}
+  if(b.dataset.v){view=b.dataset.v;history.replaceState(null,'',view==='glitchs'?'#glitchs':view==='youtube'?'#youtube-'+yCat:location.pathname)}
   if(b.dataset.s){site=b.dataset.s;history.replaceState(null,'',site==='todos'?location.pathname:'#'+site)}
   if(b.dataset.c)cls=b.dataset.c;
   if(b.dataset.t)so=(so===b.dataset.t?'':b.dataset.t);
@@ -248,6 +306,7 @@ fetch('dados.json').then(r=>r.json()).then(j=>{
   document.getElementById('nums').innerHTML=`<span><b>${D.length}</b> builds</span><span><b>${vid}</b> com vídeo</span><span>Atualizado em <b>${esc(j.atualizado||'')}</b></span>`;
   desenhar();
   fetch('glitches.json').then(r=>r.ok?r.json():null).then(g=>{if(g){G=g;if(view==='glitchs')desenhar()}}).catch(()=>{});
+  fetch('youtube.json').then(r=>r.ok?r.json():null).then(y=>{if(y){Y=y;if(Y.ativo===false&&view==='youtube')view='builds';desenhar()}}).catch(()=>{});
 }).catch(()=>{main.innerHTML='<div class="vazio"><b>O grimório não abriu</b>Tente de novo em instantes.</div>'});
 }
 </script>
