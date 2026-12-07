@@ -86,6 +86,16 @@ main{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px) 60px}
 .vazio b{display:block;font:700 22px Cinzel,serif;color:var(--au);margin-bottom:6px}
 footer{border-top:1px solid var(--ln);padding:26px max(5vw,16px) 40px;text-align:center;color:var(--mut);font-size:14px}
 footer b{color:var(--au);font-family:Cinzel,serif}
+[hidden]{display:none!important}
+.selo{position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:6px;font:800 12px "Source Sans 3";letter-spacing:.08em;background:linear-gradient(180deg,#d92a2a,#8e0f15);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.6)}
+.selo.guia{background:#2b1d19;color:var(--mut)}
+.meta.orig{font-style:italic;opacity:.75;font-size:13px}
+.gbusca{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.gbusca select,.gbusca input{min-height:46px;padding:0 14px;font:600 16px "Source Sans 3";color:var(--ink);background:rgba(15,9,8,.85);border:1px solid #6b3a2c;border-radius:10px;outline:none}
+.gbusca select:focus,.gbusca input:focus{border-color:var(--au)}
+.gbusca .btn{flex:none;min-width:280px;padding:0 18px;border:0;cursor:pointer}
+.gbusca .btn:disabled{opacity:.6;cursor:wait}
+.gmsg{color:var(--mut);margin:6px 0 14px;min-height:1.3em;font-size:15px}
 @media(max-width:600px){.grade{grid-template-columns:minmax(0,1fr)}.capa{min-height:68vh;background-position:center 15%}.chip{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style></head><body>
@@ -105,6 +115,7 @@ footer b{color:var(--au);font-family:Cinzel,serif}
 
 <nav class="barra" aria-label="Filtros">
   <div class="in">
+    <div class="linha" id="fview"></div>
     <div class="linha" id="fsite"></div>
     <div class="linha" id="fcls"></div>
   </div>
@@ -112,7 +123,7 @@ footer b{color:var(--au);font-family:Cinzel,serif}
 
 <main id="main"><div class="vazio"><b>Abrindo o grimório…</b>carregando as builds.</div></main>
 
-<footer>Mantido pelo <b>Geralt</b> para o grupo DIABLO 4 HORADRINS · dados de D4Builds, Maxroll, D4Guides e InfinityBuilds · atualizado sozinho a cada 12 horas.</footer>
+<footer>Mantido pelo <b>Geralt</b> para o grupo DIABLO 4 HORADRINS · dados de D4Builds, Maxroll, D4Guides e InfinityBuilds · glitchs do YouTube (SliverOfTime, TheBugWarrior) e do Bilibili · atualizado sozinho.</footer>
 
 <script>
 {
@@ -127,9 +138,17 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const sem=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const yt=id=>'https://www.youtube.com/watch?v='+encodeURIComponent(id);
 let D=[],site='todos',cls='todas',so='';
+let view='builds',G=null,gSel='diablo_4',gQ='',gRes=null,gMsg='';
+const API=location.hostname.endsWith('github.io')?'https://geralt.programer.site':'';          // no GitHub a busca ao vivo vem do PC do Geralt
+const dd=d=>d?String(d).split('-').reverse().slice(0,2).join('/'):'';
+const mil=n=>n>=10000?Math.round(n/1000)+' mil':n>=1000?(n/1000).toFixed(1).replace('.',',')+' mil':String(n);
 const q=document.getElementById('q'),main=document.getElementById('main');
-function lerHash(){const h=location.hash.slice(1);site=(h&&SITES[h])?h:'todos'}
+function lerHash(){const h=location.hash.slice(1);view=(h==='glitchs'||h==='chineses')?'glitchs':'builds';site=(h&&SITES[h])?h:'todos'}
 function filtros(){
+  document.getElementById('fview').innerHTML=[['builds','⚔ Builds'],['glitchs','🐞 Glitchs']].map(v=>`<button class="chip" data-v="${v[0]}" aria-pressed="${v[0]===view}">${v[1]}</button>`).join('');
+  document.getElementById('fsite').hidden=document.getElementById('fcls').hidden=view==='glitchs';
+  document.querySelector('.busca').hidden=view==='glitchs';
+  if(view==='glitchs')return;
   const cont=s=>D.filter(i=>s==='todos'||i.s===s).length;
   document.getElementById('fsite').innerHTML=['todos',...ORDEM].map(s=>`<button class="chip" data-s="${s}" aria-pressed="${s===site}">${s==='todos'?'Todos os sites':SITES[s][0]} · ${cont(s)}</button>`).join('');
   const cs=Object.keys(CLS).filter(c=>D.some(i=>i.c===c));
@@ -155,7 +174,54 @@ function card(i){
     <div class="meta"><span class="site">${esc(SITES[i.s][0])}</span><span>${esc(CLS[i.c]||i.c||'')}</span>${i.a?`<span>por ${esc(i.a)}</span>`:''}${extra?`<span>${esc(extra)}</span>`:''}</div>${vars}
     <div class="acoes"><a class="btn prim" href="${esc(link)}" target="_blank" rel="noopener">Abrir build</a>${pri?`<a class="btn vid" href="${esc(yt(pri[1]))}" target="_blank" rel="noopener">▶ Vídeo</a>`:'<span class="btn sem">Sem vídeo</span>'}</div></div></article>`;
 }
+function cardG(x,tipo){
+  const img=x.i?`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(x.i)}" alt="" onerror="this.remove()">`:'';
+  const onde=tipo==='yt'?'YouTube':'Bilibili';
+  return `<article class="card"><a class="mini" href="${esc(x.u)}" target="_blank" rel="noopener" aria-label="Ver o vídeo">${img}${x.sel||''}<span class="play"><span></span></span></a>
+    <div class="corpo"><h3>${esc(x.t)}</h3>${x.o&&x.o!==x.t?`<div class="meta orig">${esc(x.o)}</div>`:''}
+    <div class="meta"><span class="site">${onde}</span><span>${dd(x.d)}</span>${x.v?`<span>${mil(x.v)} views</span>`:''}${x.a?`<span>${esc(x.a)}</span>`:''}</div>
+    <div class="acoes"><a class="btn vid" href="${esc(x.u)}" target="_blank" rel="noopener">▶ Ver no ${onde}</a></div></div></article>`;
+}
+function rotuloBtn(){
+  const j=((G&&G.jogos)||[]).find(x=>x.id===gSel);
+  if(gSel==='diablo_4')return 'Buscar glitchs da temporada '+((G&&G.temporada)||'atual')+' (Diablo 4)';
+  return 'Buscar glitchs '+(gSel==='_outro'?'desse jogo':'de '+(j?j.nome:'')+'')+' (últimos 30 dias)';
+}
+function desenharG(){
+  filtros();
+  const gr=(G&&G.gringos)||[],jogos=(G&&G.jogos&&G.jogos.length)?G.jogos:[{id:'diablo_4',nome:'Diablo 4'}];
+  const ch=gRes||{itens:(G&&G.chineses)||[]};
+  const quando=gRes?'':(G&&G.atualizado?'Lista guardada em '+G.atualizado+'. ':'');
+  main.innerHTML=
+   `<section class="cap" id="gringos"><h2>Gringos <small>YouTube · SliverOfTime e TheBugWarrior</small></h2><p class="desc">Os vídeos mais recentes de cada canal; os de glitch vêm primeiro.</p><div class="orn"></div>`
+   +(gr.length?gr.map(c=>`<div class="tierh"><a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.nome)}</a></div><div class="grade">${c.itens.map(x=>cardG(Object.assign({sel:x.g?'<span class="selo">GLITCH</span>':'<span class="selo guia">GUIA</span>'},x),'yt')).join('')}</div>`).join(''):'<div class="vazio"><b>Sem lista ainda</b>O Geralt ainda não guardou os vídeos dos canais.</div>')
+   +`</section><section class="cap" id="chineses"><h2>Chineses <small>Bilibili</small></h2><p class="desc">Os chineses acham os glitchs primeiro. Clique no botão e o Geralt busca agora no Bilibili, já com o título em português, só da temporada (ou dos últimos 30 dias, em outros jogos).</p><div class="orn"></div>
+    <div class="gbusca"><select id="gjogo" aria-label="Jogo">${jogos.map(j=>`<option value="${esc(j.id)}"${j.id===gSel?' selected':''}>${esc(j.nome)}</option>`).join('')}<option value="_outro"${gSel==='_outro'?' selected':''}>Outro jogo…</option></select>
+    <input id="gq" placeholder="nome do jogo" maxlength="40" value="${esc(gQ)}"${gSel==='_outro'?'':' hidden'}><button class="btn vid" id="gbtn">🔎 ${esc(rotuloBtn())}</button></div>
+    <div class="gmsg" id="gmsg">${esc(gMsg||(quando+'Clique para buscar agora.'))}</div>
+    <div class="grade">${(ch.itens||[]).map(x=>cardG(x,'bili')).join('')||'<div class="vazio"><b>Nada achado</b>Nenhum glitch recente encontrado.</div>'}</div></section>`;
+  const sel=document.getElementById('gjogo'),qi=document.getElementById('gq');
+  sel.onchange=()=>{gSel=sel.value;gRes=null;gMsg='';desenharG();if(gSel==='_outro')document.getElementById('gq').focus()};
+  qi.oninput=()=>{gQ=qi.value};
+  qi.onkeydown=e=>{if(e.key==='Enter')buscarG()};
+  document.getElementById('gbtn').onclick=buscarG;
+}
+async function buscarG(){
+  const b=document.getElementById('gbtn');
+  if(gSel==='_outro'&&!gQ.trim()){gMsg='Digite o nome do jogo.';return desenharG()}
+  b.disabled=true;b.textContent='Buscando no Bilibili…';
+  try{
+    const r=await fetch(`${API}/builds/glitches?fonte=chineses&jogo=${encodeURIComponent(gSel==='_outro'?'':gSel)}&q=${encodeURIComponent(gSel==='_outro'?gQ.trim():'')}`,{cache:'no-store'});
+    const j=await r.json();if(!j.ok)throw new Error(j.erro||'erro');
+    gRes=j;gMsg=`${j.itens.length} vídeo${j.itens.length===1?'':'s'} de ${j.jogo} desde ${dd(j.desde)}, buscados agora.`;
+  }catch(e){
+    if(gSel==='diablo_4'&&G){gRes=null;gMsg='O PC do Geralt está fora do ar agora: mostrando a última lista guardada'+(G.atualizado?' ('+G.atualizado+')':'')+'.'}
+    else gMsg='A busca de outros jogos só funciona com o PC do Geralt ligado'+(e.message&&!/fetch|Failed|erro/i.test(e.message)?' ('+e.message+')':'')+'. Tente de novo mais tarde.';
+  }
+  desenharG();
+}
 function desenhar(){
+  if(view==='glitchs')return desenharG();
   filtros();
   const k=sem(q.value.trim());
   const it=D.filter(i=>(site==='todos'||i.s===site)&&(cls==='todas'||i.c===cls)&&(!so||(so==='v'?(i.v||[]).some(v=>v[1]):i.t===so))&&bate(i,k));
@@ -166,6 +232,7 @@ function desenhar(){
       +'</section>'}).join('');
 }
 document.querySelector('.barra').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  if(b.dataset.v){view=b.dataset.v;history.replaceState(null,'',view==='glitchs'?'#glitchs':location.pathname)}
   if(b.dataset.s){site=b.dataset.s;history.replaceState(null,'',site==='todos'?location.pathname:'#'+site)}
   if(b.dataset.c)cls=b.dataset.c;
   if(b.dataset.t)so=(so===b.dataset.t?'':b.dataset.t);
@@ -180,6 +247,7 @@ fetch('dados.json').then(r=>r.json()).then(j=>{
   document.getElementById('sub').textContent=`Temporada ${j.temporada||'atual'} · ${D.length} builds de 4 sites, separadas por site e por tier, com os vídeos dos criadores.`;
   document.getElementById('nums').innerHTML=`<span><b>${D.length}</b> builds</span><span><b>${vid}</b> com vídeo</span><span>Atualizado em <b>${esc(j.atualizado||'')}</b></span>`;
   desenhar();
+  fetch('glitches.json').then(r=>r.ok?r.json():null).then(g=>{if(g){G=g;if(view==='glitchs')desenhar()}}).catch(()=>{});
 }).catch(()=>{main.innerHTML='<div class="vazio"><b>O grimório não abriu</b>Tente de novo em instantes.</div>'});
 }
 </script>
