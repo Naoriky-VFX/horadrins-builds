@@ -137,7 +137,12 @@ function filtros(){
     +'<span class="sep"></span>'+['S','A','B'].map(t=>`<button class="chip t" data-t="${t}" aria-pressed="${so===t}">Tier ${t}</button>`).join('')
     +`<button class="chip t" data-t="v" aria-pressed="${so==='v'}">▶ Só com vídeo</button>`;
 }
-function bate(i,k){if(!k)return true;return sem([i.n,i.c,CLS[i.c],i.a,SITES[i.s][0],i.t&&'tier '+i.t,(i.v||[]).map(v=>v[0]).join(' ')].join(' ')).includes(k)}
+const TRAD={veneno:'poison',sombra:'shadow',sombras:'shadow',gelo:'frost',fogo:'fire',raio:'lightning',sangue:'blood',osso:'bone',ossos:'bone',espinhos:'thorns',
+  cadaver:'corpse',lobisomem:'werewolf',urso:'werebear',flechas:'arrow',facas:'knives',lacaios:'minion',esqueletos:'minion',esqueleto:'minion',esfolar:'flay',redemoinho:'whirlwind',martelo:'hammer',
+  meteoro:'meteor',nevasca:'blizzard',hidra:'hydra',tempestade:'storm',lobos:'wolves',corvos:'ravens',ladino:'rogue',barbaro:'barbarian',necromante:'necromancer',
+  feiticeiro:'sorcerer',druida:'druid',paladino:'paladin',bruxo:'warlock'};
+function bate(i,k){if(!k)return true;const txt=sem([i.n,i.c,CLS[i.c],i.a,SITES[i.s][0],i.t&&'tier '+i.t,(i.v||[]).map(v=>v[0]).join(' ')].join(' '));
+  return k.split(/\s+/).every(w=>txt.includes(w)||(TRAD[w]&&txt.includes(TRAD[w])))}
 function card(i){
   const vids=(i.v||[]).filter(v=>v[1]);const agora=(i.v||[]).find(v=>/currently play|jogando agora/i.test(v[0]));
   const pri=(agora&&agora[1]?agora:vids[0]);const link=(agora&&agora[2])||i.u;
@@ -168,6 +173,7 @@ document.querySelector('.barra').addEventListener('click',e=>{const b=e.target.c
 let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(desenhar,120)});
 addEventListener('hashchange',()=>{lerHash();desenhar()});
 lerHash();
+{const u=new URLSearchParams(location.search);if(u.get('q'))q.value=u.get('q');if(u.get('c')&&CLS[u.get('c')])cls=u.get('c');if(['S','A','B'].includes(u.get('t')))so=u.get('t');}
 fetch('dados.json').then(r=>r.json()).then(j=>{
   D=j.itens||[];
   const vid=D.filter(i=>(i.v||[]).some(v=>v[1])).length;
