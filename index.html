@@ -140,7 +140,7 @@ function filtros(){
 const TRAD={veneno:'poison',sombra:'shadow',sombras:'shadow',gelo:'frost',fogo:'fire',raio:'lightning',sangue:'blood',osso:'bone',ossos:'bone',espinhos:'thorns',
   cadaver:'corpse',lobisomem:'werewolf',urso:'werebear',flechas:'arrow',facas:'knives',lacaios:'minion',esqueletos:'minion',esqueleto:'minion',esfolar:'flay',redemoinho:'whirlwind',martelo:'hammer',
   meteoro:'meteor',nevasca:'blizzard',hidra:'hydra',tempestade:'storm',lobos:'wolves',corvos:'ravens',ladino:'rogue',barbaro:'barbarian',necromante:'necromancer',
-  feiticeiro:'sorcerer',druida:'druid',paladino:'paladin',bruxo:'warlock'};
+  feiticeiro:'sorcerer',feiticeira:'sorcerer',mago:'sorcerer',maga:'sorcerer',maguim:'sorcerer',maguinho:'sorcerer',magao:'sorcerer',sorc:'sorcerer',druida:'druid',druidao:'druid',paladino:'paladin',pala:'paladin',bruxo:'warlock',bruxa:'warlock',bruxao:'warlock',bruxinho:'warlock',ladina:'rogue',rog:'rogue',rouge:'rogue',barbara:'barbarian',barb:'barbarian',barbarao:'barbarian',barbao:'barbarian',necro:'necromancer',necrao:'necromancer',spirit:'spiritborn',espirito:'spiritborn'};
 function bate(i,k){if(!k)return true;const txt=sem([i.n,i.c,CLS[i.c],i.a,SITES[i.s][0],i.t&&'tier '+i.t,(i.v||[]).map(v=>v[0]).join(' ')].join(' '));
   return k.split(/\s+/).every(w=>txt.includes(w)||(TRAD[w]&&txt.includes(TRAD[w])))}
 function card(i){
