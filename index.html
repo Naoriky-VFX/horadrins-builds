@@ -143,7 +143,8 @@ const sem=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
 const yt=id=>'https://www.youtube.com/watch?v='+encodeURIComponent(id);
 let D=[],site='todos',cls='todas',so='';
 let view='builds',G=null,gSel='diablo_4',gQ='',gRes=null,gMsg='';
-let Y=null,yCat='builds',ySel='diablo_4',yJ='',yX='',yRes=null,yMsg='';const yCache={};
+let Y=null,yCat='builds',ySel='diablo_4',yJ='',yX='',yRes=null,yMsg='',yN=+(localStorage.getItem('ytN')||20);const yCache={};
+if(![10,20,30,40].includes(yN))yN=20;
 const YCATS=[['builds','⚔ Builds'],['tutoriais','📘 Tutoriais'],['dicas','💡 Dicas'],['glitchs','🐞 Glitchs']];
 const API=location.hostname.endsWith('github.io')?'https://geralt.programer.site':'';          // no GitHub a busca ao vivo vem do PC do Geralt
 const dd=d=>d?String(d).split('-').reverse().slice(0,2).join('/'):'';
@@ -242,7 +243,7 @@ function desenharY(){
   filtros();
   const jogos=(Y&&Y.jogos&&Y.jogos.length)?Y.jogos:[{id:'diablo_4',nome:'Diablo 4'}];
   const cat=YCATS.find(c=>c[0]===yCat);
-  const itens=yRes?yRes.itens:(yGuardado()?Y.cats[yCat]:null);
+  const itens=(yRes?yRes.itens:(yGuardado()?Y.cats[yCat]:null))?.slice(0,yN)||null;
   const msg=yMsg||(yRes?'':(yGuardado()?'Lista guardada em '+Y.atualizado+'. Clique em buscar para atualizar agora.':'Clique em buscar.'));
   main.innerHTML=`<section class="cap" id="youtube"><h2>YouTube <small>${esc(cat[1].slice(2))} · ${esc(yNome())}</small></h2>
     <p class="desc">Vídeos em português primeiro (inglês só para completar, marcado). Os da temporada atual vêm primeiro; os velhos vêm marcados ANTIGO. ★ = canal que o grupo já usa.</p><div class="orn"></div>
@@ -250,6 +251,7 @@ function desenharY(){
     <div class="gbusca"><select id="yjogo" aria-label="Jogo">${jogos.map(j=>`<option value="${esc(j.id)}"${j.id===ySel?' selected':''}>${esc(j.nome)}</option>`).join('')}<option value="_outro"${ySel==='_outro'?' selected':''}>Outro jogo…</option></select>
     <input id="yj" placeholder="nome do jogo" maxlength="40" value="${esc(yJ)}"${ySel==='_outro'?'':' hidden'}>
     <input id="yx" placeholder="refinar (ex.: bruxo, pit, farm de ouro)" maxlength="40" value="${esc(yX)}">
+    <select id="yn" aria-label="Quantos vídeos">${[10,20,30,40].map(n=>`<option value="${n}"${n===yN?' selected':''}>${n} vídeos</option>`).join('')}</select>
     <button class="btn vid" id="ybtn">🔎 Buscar ${esc(cat[1].slice(2).toLowerCase())} de ${esc(yNome())}</button></div>
     <div class="gmsg" id="ymsg">${esc(msg)}</div>
     <div class="grade">${itens?(itens.map(cardY).join('')||'<div class="vazio"><b>Nada achado</b>Tente refinar de outro jeito.</div>'):''}</div></section>`;
@@ -258,18 +260,22 @@ function desenharY(){
   const sel=document.getElementById('yjogo'),ji=document.getElementById('yj'),xi=document.getElementById('yx');
   sel.onchange=()=>{ySel=sel.value;yRes=null;yMsg='';desenharY();if(ySel==='_outro')document.getElementById('yj').focus()};
   ji.oninput=()=>{yJ=ji.value};xi.oninput=()=>{yX=xi.value};
+  document.getElementById('yn').onchange=e=>{yN=+e.target.value;localStorage.setItem('ytN',yN);yMsg='';
+    const tem=yRes?yRes.itens.length:(yGuardado()?Y.cats[yCat].length:0), pediu=yRes?yRes.n:(yGuardado()?40:0);
+    if(tem>=yN||pediu>=yN)desenharY();else buscarY()};
   ji.onkeydown=xi.onkeydown=e=>{if(e.key==='Enter')buscarY()};
   document.getElementById('ybtn').onclick=buscarY;
 }
 async function buscarY(){
   if(ySel==='_outro'&&!yJ.trim()){yMsg='Digite o nome do jogo.';return desenharY()}
-  const jogo=ySel==='_outro'?'':ySel,qq=ySel==='_outro'?yJ.trim():yX.trim(),k=[yCat,jogo,qq].join('|');
+  const jogo=ySel==='_outro'?'':ySel,qq=ySel==='_outro'?yJ.trim():yX.trim(),k=[yCat,jogo,qq,yN].join('|');
   const b=document.getElementById('ybtn');if(b){b.disabled=true;b.textContent='Buscando no YouTube…'}
   try{
     let j=yCache[k];
-    if(!j){const r=await fetch(`${API}/builds/youtube?cat=${yCat}&jogo=${encodeURIComponent(jogo)}&q=${encodeURIComponent(qq)}`,{cache:'no-store'});
-      j=await r.json();if(!j.ok)throw new Error(j.erro||'erro');yCache[k]=j}
-    yRes=j;yMsg=`${j.itens.length} vídeo${j.itens.length===1?'':'s'} de ${j.jogo}${j.temporada?' (temporada '+j.temporada+')':''}, buscados agora.`;
+    if(!j){const r=await fetch(`${API}/builds/youtube?cat=${yCat}&n=${yN}&jogo=${encodeURIComponent(jogo)}&q=${encodeURIComponent(qq)}`,{cache:'no-store'});
+      j=await r.json();if(!j.ok)throw new Error(j.erro||'erro');j.n=yN;yCache[k]=j}
+    yRes=j;yMsg=`${j.itens.length} vídeo${j.itens.length===1?'':'s'} de ${j.jogo}${j.temporada?' (temporada '+j.temporada+')':''}, buscados agora.`
+      +(j.itens.length<yN?` Você pediu ${yN}: foi o que o YouTube tinha${yCat==='glitchs'?' de glitch de verdade':''}.`:'');
   }catch(e){
     yRes=null;
     yMsg=(yGuardado()?'O PC do Geralt está fora do ar agora: mostrando a última lista guardada ('+Y.atualizado+').':'A busca ao vivo só funciona com o PC do Geralt ligado. Tente de novo mais tarde.')
