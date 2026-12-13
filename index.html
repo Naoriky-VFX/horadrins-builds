@@ -172,7 +172,7 @@ footer b{color:var(--au);font-family:Cinzel,serif}
   .barra .in{padding-inline:0;gap:8px}
   .barra .chips,.extra .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 22px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent 100%)}
   .barra .chips::-webkit-scrollbar,.extra .chips::-webkit-scrollbar{display:none}
-  .barra .chips{flex:1}
+  .barra .chips{flex:1;flex-wrap:wrap;overflow:visible;padding:2px 16px;-webkit-mask-image:none;mask-image:none}      /* abas principais: quebram linha, nenhuma fica cortada */
   .extra{padding-inline:0}
   .rot{display:none}
   .chip{min-height:44px}.barra .chip{padding:0 12px;font-size:14px;min-height:42px}
@@ -262,7 +262,7 @@ const FZ={d4:{busy:false,msg:'',tipo:'',cd:{}},poe2:{busy:false,msg:'',tipo:'',c
 const VR={res:null,msg:'',busy:false};
 const e=()=>E[jogo],u=()=>U[jogo];
 const SS=()=>jogo==='poe2'?((P&&P.sites)||{}):SITES_D4;
-const ORD=()=>jogo==='poe2'?Object.keys(SS()):ORD_D4;
+const ORD=()=>jogo==='poe2'?Object.keys(SS()).filter(k=>((P&&P.itens)||[]).some(i=>i.s===k)):ORD_D4;      /* poe.ninja so da a meta: sem botao de site vazio */
 const CL=()=>jogo==='poe2'?CLS_P:CLS_D4;
 const DADOS=()=>jogo==='poe2'?((P&&P.itens)||[]):D;
 const sn=s=>(SS()[s]||[s])[0];
@@ -303,7 +303,7 @@ function cabecalho(){
     nums.innerHTML=D.length?`<span><b>${D.length}</b> builds</span><span><b>${vid}</b> com vídeo</span><span>Atualizado em <b>${esc(DJ.atualizado||'')}</b></span>`:'';
     rod.innerHTML='Mantido pelo <b>Geralt</b> para o grupo DIABLO 4 HORADRINS · dados de D4Builds, Maxroll, D4Guides e InfinityBuilds · glitchs do YouTube (SliverOfTime, TheBugWarrior) e do Bilibili · vídeos do YouTube por tema · atualizado sozinho.';
   }else{
-    const it=(P&&P.itens)||[],vid=it.filter(i=>(i.v||[]).some(v=>v[1])).length,ns=Object.keys(SS()).length;
+    const it=(P&&P.itens)||[],vid=it.filter(i=>(i.v||[]).some(v=>v[1])).length,ns=ORD().length;
     sub.textContent=it.length?`${P.liga?'Liga '+P.liga+' · ':''}${it.length} builds de ${ns} sites, com tier, ascensão, meta do momento, filtros de loot e vídeos dos criadores.`:'Builds, filtros de loot e vídeos de Path of Exile 2, no mesmo grimório.';
     nums.innerHTML=it.length?`<span><b>${it.length}</b> builds</span><span><b>${vid}</b> com vídeo</span>${P.atualizado?`<span>Atualizado em <b>${esc(P.atualizado)}</b></span>`:''}`:'';
     rod.innerHTML=`Mantido pelo <b>Geralt</b> para o grupo DIABLO 4 HORADRINS · builds de Path of Exile 2 de ${Object.values(SS()).map(x=>esc(x[0])).join(', ')||'vários sites'} · vídeos do YouTube dos criadores · filtros de loot · atualizado sozinho.`;
