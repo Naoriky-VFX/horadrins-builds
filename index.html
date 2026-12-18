@@ -7,215 +7,353 @@
 <meta name="description" content="Grimório de builds do grupo DIABLO 4 HORADRINS para Diablo IV e Path of Exile 2: tier list, builds, filtros de loot e vídeos da temporada atual, mantido pelo Geralt.">
 <meta property="og:title" content="Builds · DIABLO 4 HORADRINS"><meta property="og:image" content="https://naoriky-vfx.github.io/horadrins-builds/img/fundo_d4_poe2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700;900&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: o grimório do clã, sombrio e solene, mas fácil de usar no celular no meio da partida
-   IDEA: um livro de builds com dois capítulos grandes: Diablo IV (sangue e ouro) e Path of Exile 2 (pedra fria e brasa)
-   PICTURE: arte da Lilith com a marca do PoE2 na capa do D4; fumaça vermelha e o logo do PoE2 na capa do PoE2
-   COLOUR and TYPE: variáveis trocadas por html[data-jogo]; Cinzel nos títulos + Source Sans 3 no texto
-   LAYOUT: capa com seletor de jogo, barra fixa de abas, filtros que quebram linha no desktop e rolam no celular, cartões */
-:root,html[data-jogo=d4]{--bg:#0b0707;--pn:#160e0d;--pn2:#1f1412;--ln:#3b2420;--ink:#efe3cf;--mut:#b29f8a;--au:#d4a959;--ac:#c3161f;--ac1:#d92a2a;--ac2:#8e0f15;--acl:#e24a3a;--glow:rgba(195,22,31,.5);--ok:#8fbf6a;--sombra:11,7,7;--vazia:#3a1512;--vazia2:#120807}
-html[data-jogo=poe2]{--bg:#0a0908;--pn:#15120f;--pn2:#1d1814;--ln:#3a3128;--ink:#ece3d3;--mut:#a89a86;--au:#c9a35a;--ac:#c4572a;--ac1:#cf6a3a;--ac2:#7d2f14;--acl:#e0804f;--glow:rgba(196,87,42,.45);--ok:#8fb08a;--sombra:10,9,8;--vazia:#33241a;--vazia2:#100d0b}
+/* Grimório dos Horadrins (opção A aprovada pelo dono em 17/12, versão Diablo):
+   barra lateral de grimório, medalhões para trocar de jogo, placas de metal chanfradas, gemas em losango,
+   abas como lâminas de pedra com brasa, cards como a janela de item do jogo. */
+:root{
+  --carvao:#0b0706;--pedra:#171010;--pedra2:#211614;--linha:#3d2a22;--linha2:#4a3329;--bronze:#6b4f33;
+  --sangue:#8e1b12;--sangue2:#c22a17;--brasa:#e0662a;
+  --ouro:#c9a35a;--ouro2:#f0d08a;--osso:#eadfca;--cinza:#a8927d;--cinza2:#8f7a66;
+  --lendario:#e3762f;--unico:#d6bf7a;--raro:#e6d65a;--ok:#9cc47f;
+  --chanfro:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);
+}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;color-scheme:dark}
-body{margin:0;background:var(--bg) url(img/nuvens.jpg) center top/cover fixed;color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-html[data-jogo=poe2] body{background:radial-gradient(1200px 600px at 80% -5%,#2a1a12 0,transparent 60%),radial-gradient(900px 700px at 0% 40%,#14110e 0,transparent 70%),var(--bg)}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(var(--sombra),.35),rgba(var(--sombra),.92) 60%);pointer-events:none;z-index:-1}
-html[data-jogo=poe2] body::before{background:linear-gradient(180deg,transparent,rgba(var(--sombra),.6))}
+html{color-scheme:dark;scroll-padding-top:16px}
+body{margin:0;background:var(--carvao);color:var(--osso);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--au);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ouro2);outline-offset:3px}
 [hidden]{display:none!important}
-/* capa */
-.capa{position:relative;min-height:max(560px,min(92vh,58vw));display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(5vw,16px) clamp(16px,2.4vw,30px);isolation:isolate;
-  background:var(--bg) url(img/fundo_d4_poe2.jpg) 38% 0/cover no-repeat}
-html[data-jogo=poe2] .capa{background-image:url(img/poe2_fundo.jpg);background-position:72% 0}
-.capa::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(180deg,rgba(var(--sombra),.55) 0,rgba(var(--sombra),.05) 22%,rgba(var(--sombra),.15) 46%,rgba(var(--sombra),.6) 66%,rgba(var(--sombra),.92) 84%,var(--bg) 100%),
-  radial-gradient(ellipse at 50% 35%,transparent 35%,rgba(var(--sombra),.6) 92%)}
-.topo{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px)}
-.marca{font:700 13px/1 Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;color:var(--au);text-shadow:0 2px 8px #000;display:flex;align-items:center;gap:10px}
-.marca::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--au))}
-.capa .in{width:100%;max-width:1240px;margin:0 auto;text-align:center}
-.kick{font:700 13px/1 "Source Sans 3";letter-spacing:.32em;text-transform:uppercase;color:var(--au);margin-bottom:14px;text-shadow:0 2px 8px #000}
-h1{font:900 clamp(34px,6.6vw,80px)/1 Cinzel,serif;margin:0;letter-spacing:.04em;color:#f4e6cc;text-shadow:0 0 24px var(--glow),0 4px 18px #000;text-wrap:balance}
-.sub{margin:14px auto 0;color:#e2d2b8;font-size:clamp(15px,2vw,18px);max-width:62ch;text-shadow:0 2px 10px #000}
-.busca{margin:24px auto 0;max-width:680px;position:relative}
-.busca input{width:100%;min-height:56px;padding:0 20px 0 54px;font:600 17px "Source Sans 3";color:var(--ink);background:rgba(var(--sombra),.82);
-  border:1px solid color-mix(in srgb,var(--au) 35%,var(--ln));border-radius:999px;outline:none;box-shadow:0 10px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(6px)}
-.busca input:focus{border-color:var(--au);box-shadow:0 0 0 3px color-mix(in srgb,var(--au) 28%,transparent),0 10px 40px rgba(0,0,0,.6)}
-.busca svg{position:absolute;z-index:1;pointer-events:none;left:20px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--au)}
-.nums{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
-.nums span{background:rgba(var(--sombra),.75);border:1px solid var(--ln);border-radius:999px;padding:6px 14px;font-size:14px;color:#e6d6bd}
-.nums b{color:var(--au)}
-/* seletor de jogo */
-.jogos{display:inline-flex;padding:3px;gap:2px;border-radius:999px;background:rgba(var(--sombra),.78);border:1px solid color-mix(in srgb,var(--au) 40%,var(--ln));backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
-.jogos button{border:0;background:transparent;color:var(--mut);font:700 14px/1 "Source Sans 3";letter-spacing:.04em;min-height:38px;padding:0 16px;border-radius:999px;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s;white-space:nowrap}
-.jogos button:hover{color:var(--ink)}
-.jogos button[aria-pressed=true]{background:linear-gradient(180deg,var(--ac1),var(--ac2));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 16px var(--glow)}
-.jogos .c{display:none}
-/* barra fixa e filtros */
-.barra{position:sticky;top:0;z-index:6;background:rgba(var(--sombra),.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
-.barra .in{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);display:flex;align-items:center;gap:12px;min-height:58px}
-.barra .jogos{flex:none;margin-left:auto;opacity:0;visibility:hidden;transition:opacity .2s}
-.barra.rolou .jogos{opacity:1;visibility:visible}
-.extra{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px) 2px;display:flex;flex-direction:column;gap:8px}
-.linha{display:flex;align-items:flex-start;gap:12px}
-.rot{flex:none;width:64px;padding-top:12px;font:700 11px/1 "Source Sans 3";letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.chips{flex:1;display:flex;flex-wrap:wrap;gap:8px}
-.chip{flex:none;min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--ln);background:linear-gradient(180deg,var(--pn2),var(--pn));color:var(--ink);
-  font:600 15px "Source Sans 3";cursor:pointer;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .16s,box-shadow .16s,transform .1s,color .16s}
-.chip:hover{border-color:var(--au);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 16px -6px var(--glow)}
-.chip:active{transform:translateY(1px)}
-.chip[aria-pressed=true]{background:linear-gradient(180deg,var(--ac1),var(--ac2));border-color:var(--acl);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 14px var(--glow)}
-.chip.t[aria-pressed=true]{background:linear-gradient(180deg,#e6c27a,#a77a2e);border-color:var(--au);color:#1a0f08;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 12px rgba(212,169,89,.35)}
-.chip .n{opacity:.7;font-weight:600;margin-left:4px}
-.sep{flex:none;width:1px;background:var(--ln);margin:6px 2px;align-self:stretch}
-/* botoes */
-.btn{--b1:var(--pn2);--b2:var(--pn);--bl:color-mix(in srgb,var(--au) 40%,var(--ln));position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 16px;border-radius:10px;
-  border:1px solid var(--bl);background:linear-gradient(180deg,var(--b1),var(--b2));color:var(--ink);font:700 15px/1.2 "Source Sans 3",system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 1px 2px rgba(0,0,0,.5);transition:border-color .16s,box-shadow .16s,transform .08s,filter .16s}
-.btn:hover:not(:disabled):not(.sem){border-color:var(--au);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 22px -6px var(--glow)}
-.btn:active:not(:disabled):not(.sem){transform:translateY(1px);filter:brightness(.92);box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
-.btn.prim,.btn.vid{--b1:var(--ac1);--b2:var(--ac2);--bl:var(--acl);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-.btn.ghost{--b1:transparent;--b2:transparent;--bl:var(--ln);box-shadow:none;color:var(--mut)}
-.btn.ghost:hover:not(:disabled){color:var(--ink)}
-.btn.danger{--b1:#7a1a1a;--b2:#3d0c0c;--bl:#a33a3a;color:#ffd9d2}
-.btn.sem{background:transparent;border:1px dashed var(--ln);color:var(--mut);font-weight:600;cursor:default;box-shadow:none}
-.btn.peq{min-height:34px;padding:5px 12px;font-size:14px;border-radius:8px}
-.btn:disabled,.btn.load{cursor:not-allowed;filter:saturate(.7);opacity:.78}
+.pagina{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh;
+  background:radial-gradient(1100px 520px at 70% -8%,rgba(142,27,18,.35),transparent 65%),radial-gradient(700px 500px at 10% 110%,rgba(224,102,42,.10),transparent 70%),var(--carvao)}
+html[data-jogo=poe2] .pagina{background:radial-gradient(1100px 520px at 70% -8%,rgba(224,102,42,.18),transparent 65%),radial-gradient(700px 500px at 10% 110%,rgba(142,27,18,.14),transparent 70%),var(--carvao)}
+
+/* ===== barra lateral: o grimório ===== */
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:26px 20px 30px;background:linear-gradient(180deg,#1d1311 0,#120c0b 100%);
+  border-right:1px solid var(--linha);box-shadow:inset -12px 0 30px -18px #000;scrollbar-width:thin;scrollbar-color:#3a2821 transparent}
+.marca{display:flex;align-items:center;gap:12px;margin-bottom:22px;text-decoration:none}
+.marca svg{width:44px;height:44px;flex:none}
+.marca b{display:block;font:900 23px/1 "Cinzel Decorative",Cinzel,serif;color:var(--ouro2);letter-spacing:.02em;text-shadow:0 0 18px rgba(240,208,138,.25)}
+.marca small{font:500 13px Cinzel,serif;color:var(--cinza)}
+.jogo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.medalha{position:relative;padding:11px 6px 9px;text-align:center;font:700 14px Cinzel,serif;color:var(--cinza);background:linear-gradient(180deg,#2a1c18,#160f0d);border:1px solid var(--linha2);
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);transition:color .15s,background .15s}
+.medalha small{display:block;font:500 11.5px "Alegreya Sans";letter-spacing:.04em;color:#8a7461}
+.medalha[aria-pressed=true]{color:#fff1d8;background:linear-gradient(180deg,#a3231a,#4d0e09 85%);border-color:var(--ouro);box-shadow:inset 0 0 0 1px rgba(240,208,138,.45),inset 0 -10px 18px rgba(0,0,0,.45)}
+html[data-jogo=poe2] .medalha[aria-pressed=true]{background:linear-gradient(180deg,#b4521f,#4d1a09 85%)}
+.medalha[aria-pressed=true] small{color:#f4c9a0}
+.medalha:hover{color:var(--osso)}
+.orn{display:flex;align-items:center;gap:8px;margin:4px 0 10px;color:var(--ouro)}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--bronze),transparent)}
+.orn span{font:700 15px Cinzel,serif;color:var(--ouro2)}
+details{margin-bottom:14px}
+summary{list-style:none;cursor:pointer;border-radius:2px}
+summary::-webkit-details-marker{display:none}
+summary .orn span::after{content:" ▾";font-size:11px;color:var(--cinza)}
+details:not([open]) summary .orn span::after{content:" ▸"}
+.placa{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:8px 12px 8px 10px;margin-bottom:5px;text-align:left;font:600 15px "Alegreya Sans";color:#d8c6b1;
+  background:linear-gradient(180deg,#231816,#18100e);border:1px solid #3a2821;clip-path:var(--chanfro);transition:background .15s,color .15s,border-color .15s}
+.placa svg{width:22px;height:22px;flex:none;color:#8c6f57}
+.placa .n{margin-left:auto;font:500 13px "Alegreya Sans";color:#8a7461}
+.placa:hover{border-color:var(--bronze);color:var(--osso)}
+.placa:hover svg{color:var(--ouro)}
+.placa[aria-pressed=true]{color:#fff0d6;border-color:var(--ouro);background:linear-gradient(90deg,rgba(194,42,23,.55),rgba(80,14,9,.35) 60%,#1a100e);box-shadow:inset 3px 0 0 var(--sangue2),inset 0 0 0 1px rgba(240,208,138,.25)}
+html[data-jogo=poe2] .placa[aria-pressed=true]{background:linear-gradient(90deg,rgba(224,102,42,.42),rgba(80,30,9,.35) 60%,#1a100e);box-shadow:inset 3px 0 0 var(--brasa),inset 0 0 0 1px rgba(240,208,138,.25)}
+.placa[aria-pressed=true] svg{color:var(--ouro2);filter:drop-shadow(0 0 6px rgba(240,120,60,.7))}
+.placa[aria-pressed=true] .n{color:#f1c79c}
+.placa .gema{width:22px;height:22px;font-size:12px}
+.chave{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:10px 12px;border:1px solid #3a2821;background:#18100e;font:600 15px "Alegreya Sans";color:#d8c6b1;text-align:left}
+.chave i{position:relative;flex:none;width:42px;height:22px;border-radius:11px;background:#2c1d18;border:1px solid var(--linha2)}
+.chave i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#7e6a59;transition:left .15s}
+.chave[aria-pressed=true]{color:#fff0d6;border-color:var(--bronze)}
+.chave[aria-pressed=true] i{background:#5a130c;border-color:var(--ouro)}
+.chave[aria-pressed=true] i::after{left:22px;background:radial-gradient(circle at 35% 35%,#ffb98a,#c22a17)}
+.lado-nota{color:var(--cinza2);font-size:14px;margin:6px 2px 0}
+.lado-pe{margin-top:22px;color:#7e6a59;font-size:13px}
+/* foco visível dentro de botões recortados (o contorno de fora seria cortado pelo clip-path) */
+.medalha:focus-visible,.placa:focus-visible,.aba:focus-visible,.btn:focus-visible,.chip:focus-visible,.meta-barra:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--ouro2),inset 0 0 18px rgba(240,208,138,.25)!important}
+
+/* ===== centro ===== */
+.centro{padding:30px 40px 40px;min-width:0}
+.titulo{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:-30px -40px 22px;padding:34px 40px 22px;isolation:isolate;overflow:hidden;border-bottom:1px solid #2a1c17}
+.titulo::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/fundo_d4_poe2.jpg) 60% 18%/cover no-repeat;opacity:.34;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%,#000 100%),linear-gradient(180deg,#000 50%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 45%);filter:saturate(.85)}
+html[data-jogo=poe2] .titulo::before{background-image:url(img/poe2_fundo.jpg);background-position:70% 10%}
+.titulo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 40%,var(--carvao))}
+.kick{font:700 12.5px/1 "Alegreya Sans";letter-spacing:.3em;text-transform:uppercase;color:var(--ouro);margin-bottom:10px}
+.titulo h1{margin:0;font:900 clamp(30px,4vw,44px)/1.05 Cinzel,serif;color:var(--osso);letter-spacing:.02em;text-shadow:0 2px 0 #000,0 0 30px rgba(194,42,23,.35);text-wrap:balance}
+html[data-jogo=poe2] .titulo h1{text-shadow:0 2px 0 #000,0 0 30px rgba(224,102,42,.35)}
+.titulo p{color:#cbb8a2;max-width:62ch;margin:8px 0 0;text-shadow:0 1px 6px #000}
+.nums{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--cinza)}
+.nums b{color:var(--ouro2);font-weight:700}
+.temporada{flex:none;font:700 14px Cinzel,serif;color:var(--ouro2);border:1px solid var(--bronze);padding:7px 14px;white-space:nowrap;background:linear-gradient(180deg,#2a1c14,#140d0a)}
+.abas{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid var(--linha);margin-bottom:22px;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.aba{position:relative;flex:none;padding:12px 22px 11px;font:700 16px Cinzel,serif;color:#a58b74;background:linear-gradient(180deg,#1d1412,#140d0c);border:1px solid #33231d;border-bottom:0;
+  clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 100%,0 100%);transition:color .15s}
+.aba:hover{color:var(--osso)}
+.aba[aria-selected=true]{color:#fff0d6;background:linear-gradient(180deg,#3b1410,#1a0d0b);border-color:var(--bronze)}
+html[data-jogo=poe2] .aba[aria-selected=true]{background:linear-gradient(180deg,#3b2010,#1a100b)}
+.aba[aria-selected=true]::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--brasa),transparent);box-shadow:0 0 12px var(--brasa)}
+.aba .novo{margin-left:8px;padding:1px 6px;font:800 10.5px "Alegreya Sans";letter-spacing:.04em;color:#1a0e06;background:var(--ouro2);vertical-align:2px}
+.busca{display:flex;align-items:center;gap:10px;padding:12px 16px;margin-bottom:6px;background:#150e0d;border:1px solid #3a2821;box-shadow:inset 0 2px 10px rgba(0,0,0,.6)}
+.busca svg{width:20px;height:20px;flex:none;color:var(--ouro)}
+.busca input{flex:1;background:none;border:0;color:var(--osso);font:500 16px "Alegreya Sans";min-height:28px}
+.busca input::placeholder{color:#8a7461}
+.busca input:focus{outline:none}
+.busca:focus-within{border-color:var(--ouro)}
+
+/* botões: placa de metal chanfrada */
+.btn{--b1:#2a1c18;--b2:#160f0d;--bl:var(--bronze);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 18px;
+  border:1px solid var(--bl);background:linear-gradient(180deg,var(--b1),var(--b2));color:#e3cfb0;font:700 14.5px/1.2 Cinzel,serif;letter-spacing:.01em;text-align:center;text-decoration:none;
+  clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%);transition:filter .15s,background .15s,color .15s}
+.btn:hover:not(:disabled):not(.sem){filter:brightness(1.18);color:#fff0d6}
+.btn:active:not(:disabled):not(.sem){filter:brightness(.9);transform:translateY(1px)}
+.btn.prim,.btn.vid{--b1:#a3231a;--b2:#5a120c;--bl:var(--ouro);color:#fff0d6;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+html[data-jogo=poe2] .btn.prim{--b1:#b4521f;--b2:#5a200c}
+.btn.ghost{--b1:#1a120f;--b2:#120c0b;--bl:#3a2821;color:var(--cinza)}
+.btn.sem{background:transparent;border:1px dashed #3a2821;color:#8a7461;font-weight:600;cursor:default;clip-path:none}
+.btn.peq{min-height:34px;padding:5px 14px;font-size:13px}
+.btn:disabled,.btn.load{cursor:not-allowed;filter:saturate(.6) brightness(.85)}
 .btn.load{cursor:progress}
-.btn.load::before{content:"";flex:none;width:15px;height:15px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:gira .8s linear infinite}
+.btn.load::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:gira .8s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
-/* corpo */
-main{max-width:1240px;margin:0 auto;padding:6px max(5vw,16px) 60px}
-.cap{margin-top:38px}
-.cap h2{font:700 clamp(24px,3.4vw,34px)/1.1 Cinzel,serif;color:var(--au);margin:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.cap h2 small{font:600 15px "Source Sans 3";color:var(--mut)}
+.chip{flex:none;min-height:38px;padding:0 15px;border:1px solid #3a2821;background:linear-gradient(180deg,#231816,#18100e);color:#d8c6b1;font:600 15px "Alegreya Sans";white-space:nowrap;clip-path:var(--chanfro);transition:color .15s,border-color .15s}
+.chip:hover{border-color:var(--bronze);color:var(--osso)}
+.chip[aria-pressed=true]{color:#fff0d6;border-color:var(--ouro);background:linear-gradient(180deg,rgba(194,42,23,.6),rgba(80,14,9,.6));box-shadow:inset 0 0 0 1px rgba(240,208,138,.25)}
+
+/* conteúdo */
+.cap{margin-top:34px}
+.cap:first-child{margin-top:18px}
+.cap h2{font:700 clamp(22px,2.6vw,30px)/1.15 Cinzel,serif;color:var(--ouro2);margin:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cap h2 small{font:500 15px "Alegreya Sans";color:var(--cinza)}
 .cap h2 .btn{margin-left:auto;align-self:center}
-.cap .desc{color:var(--mut);margin:6px 0 0;max-width:72ch}
-.orn{height:14px;margin:12px 0 6px;background:linear-gradient(90deg,transparent,var(--ac) 20%,var(--au) 50%,var(--ac) 80%,transparent);
-  -webkit-mask:linear-gradient(#000 0 0) center/100% 1px no-repeat,radial-gradient(circle,#000 3px,transparent 4px) center/14px 14px no-repeat;mask:linear-gradient(#000 0 0) center/100% 1px no-repeat,radial-gradient(circle,#000 3px,transparent 4px) center/14px 14px no-repeat}
-.tierh{display:flex;align-items:center;gap:10px;margin:22px 0 12px;font:700 18px Cinzel,serif;color:var(--ink)}
-.tb{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:8px;font:900 20px Cinzel,serif;color:#1a0f08;flex:none}
-.tS{background:linear-gradient(180deg,#ff8a5c,#d1381f);color:#fff;box-shadow:0 0 14px rgba(255,90,44,.5)}
-.tA{background:linear-gradient(180deg,#f0cf86,#b58a3a)}.tB{background:linear-gradient(180deg,#c9d18d,#8b9550)}
-.tC,.tD{background:linear-gradient(180deg,#9a8d80,#5e544b);color:#fff}.tX{background:#2b1d19;color:var(--mut);font-size:13px}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--pn2),var(--pn));border:1px solid var(--ln);border-radius:12px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
-  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ac) 55%,var(--ln));box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 0 1px color-mix(in srgb,var(--ac) 30%,transparent)}
-.mini{position:relative;aspect-ratio:16/9;background:#140b0a;display:block;overflow:hidden}
-.mini img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) contrast(1.05)}
+.cap .desc{color:var(--cinza);margin:6px 0 0;max-width:76ch}
+.fio{height:1px;margin:12px 0 8px;background:linear-gradient(90deg,var(--bronze),rgba(107,79,51,.15) 70%,transparent);position:relative}
+.fio::before{content:"";position:absolute;left:0;top:-4px;width:9px;height:9px;background:var(--brasa);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);box-shadow:0 0 8px var(--brasa)}
+.tierh{display:flex;align-items:center;gap:12px;margin:22px 0 12px;font:700 18px Cinzel,serif;color:var(--osso)}
+.tierh a{color:var(--ouro2)}
+.gema,.tb{flex:none;width:34px;height:34px;display:inline-grid;place-items:center;font:900 17px Cinzel,serif;color:#1a0e06;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+  background:radial-gradient(circle at 40% 30%,#8a7a6c,#4a3d33 60%,#211814);text-decoration:none}
+.tS{background:radial-gradient(circle at 40% 30%,#fff1b8,#e0a93a 55%,#8a5a12)}
+.tA{background:radial-gradient(circle at 40% 30%,#ffffff,#bfc3c9 55%,#5f646b)}
+.tB{background:radial-gradient(circle at 40% 30%,#ffd3a8,#b8743c 55%,#5d3414);color:#fff3e6}
+.tC,.tD{background:radial-gradient(circle at 40% 30%,#bfb2a4,#6d6156 55%,#2f2722);color:#fff}
+.tX{background:radial-gradient(circle at 40% 30%,#4a3a30,#2a1e19 60%,#160f0d);color:var(--cinza);font-size:14px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+/* card = janela de item do jogo */
+.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(23,14,12,.96),rgba(12,8,7,.98));border:1px solid var(--linha2);box-shadow:0 0 0 1px #000,0 14px 30px -18px #000;transition:border-color .15s}
+.card::before{content:"";position:absolute;inset:4px;border:1px solid rgba(201,163,90,.12);pointer-events:none;z-index:1}
+.card:hover{border-color:#8a6a3f}
+.mini{position:relative;margin:8px 8px 0;aspect-ratio:16/9;background:#140b0a;display:block;overflow:hidden;border:1px solid #2a1c17}
+.mini img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.88) contrast(1.05)}
 .mini .play{position:absolute;inset:0;display:grid;place-items:center}
-.mini .play span{width:58px;height:40px;border-radius:10px;background:color-mix(in srgb,var(--ac1) 92%,transparent);display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.6)}
-.mini .play span::before{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
-.mini.vazia{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,var(--vazia),var(--vazia2) 70%)}
-.mini.vazia b{font:900 46px Cinzel,serif;color:color-mix(in srgb,var(--au) 35%,transparent)}
-.mini.vazia em{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:600 12px "Source Sans 3";font-style:normal;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
-.mini .tierm{position:absolute;top:8px;left:8px;width:32px;height:32px;font-size:17px}
-.corpo{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.corpo h3{margin:0;font:700 17px/1.25 "Source Sans 3";color:#f6ead6}
-.corpo p{margin:0;color:var(--mut);font-size:14.5px}
-.meta{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px}
-.meta .site{color:var(--au);font-weight:600}
+.mini .play span{width:56px;height:38px;background:rgba(163,35,26,.92);display:grid;place-items:center;border:1px solid var(--ouro);clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%);transition:transform .15s}
+.mini:hover .play span{transform:scale(1.08)}
+.mini .play span::before{content:"";border-left:15px solid #fff0d6;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.mini.vazia{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3a1512,#120807 70%)}
+html[data-jogo=poe2] .mini.vazia{background:radial-gradient(circle at 50% 40%,#33241a,#100d0b 70%)}
+.mini.vazia b{font:900 46px Cinzel,serif;color:rgba(201,163,90,.35)}
+.mini.vazia em{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:700 12px "Alegreya Sans";font-style:normal;color:var(--cinza);letter-spacing:.1em;text-transform:uppercase}
+.corpo{padding:12px 16px 14px;display:flex;flex-direction:column;gap:6px;flex:1;position:relative;z-index:2}
+.corpo .topo{display:flex;align-items:flex-start;gap:12px}
+.corpo h3{margin:0;font:700 18px/1.22 Cinzel,serif;color:var(--unico)}
+.corpo h3.lend{color:var(--lendario)}
+.corpo h3.osso{color:var(--osso);font:700 16.5px/1.3 "Alegreya Sans"}
+.tipo{font:500 14px "Alegreya Sans";color:var(--cinza)}
+.corpo hr{border:0;height:1px;margin:4px 0 2px;background:linear-gradient(90deg,transparent,var(--bronze),transparent)}
+.corpo p{margin:0;color:#cdbba6;font-size:14.5px}
+.meta{font-size:14px;color:#cdbba6;display:flex;flex-wrap:wrap;gap:3px 10px}
+.meta>span:not(.etq)+span:not(.etq)::before{content:"◆";font-size:8px;color:#8d6b44;margin-right:8px;vertical-align:2px}
+.meta .site{color:var(--ouro);font-weight:700}
 .meta.orig{font-style:italic;opacity:.75;font-size:13px}
 .vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.vars a{font-size:13px;text-decoration:none;border:1px solid var(--ln);border-radius:6px;padding:3px 8px;color:#e6d6bd;background:var(--pn)}
-.vars a:hover{border-color:var(--au);color:var(--au)}
-.vars a.agora{border-color:var(--acl);color:#ffb39e}
+.vars a{font-size:13px;text-decoration:none;border:1px solid #3a2821;padding:3px 8px;color:#e6d6bd;background:#18100e}
+.vars a:hover{border-color:var(--ouro);color:var(--ouro2)}
+.vars a.agora{border-color:var(--sangue2);color:#ffb39e}
 .acoes{display:flex;gap:8px;margin-top:auto;padding-top:8px}
-.acoes .btn{flex:1}
-.selo{position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:6px;font:800 12px "Source Sans 3";letter-spacing:.08em;background:linear-gradient(180deg,var(--ac1),var(--ac2));color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.6)}
-.selo.guia{background:#2b1d19;color:var(--mut)}.selo.en{background:#1d2a3a;color:#cfe2ff}.selo.pt{background:#1d3626;color:#c4e6cc}
+.acoes .btn{flex:1;padding-inline:10px}
+.selo{position:absolute;top:8px;left:8px;padding:3px 9px;font:800 12px "Alegreya Sans";letter-spacing:.08em;background:linear-gradient(180deg,#a3231a,#5a120c);color:#fff0d6;border:1px solid rgba(240,208,138,.5);box-shadow:0 2px 10px rgba(0,0,0,.6)}
+.selo.guia{background:#2b1d19;color:var(--cinza);border-color:#4a3329}.selo.en{background:#1d2a3a;color:#cfe2ff;border-color:#3f5a73}.selo.pt{background:#1d3626;color:#c4e6cc;border-color:#3d6b4b}
 .selo.grupo{background:linear-gradient(180deg,#e0b65c,#9a7326);color:#1a0f08}
-.selo.d{left:auto;right:8px}
-.etq{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font:700 12px "Source Sans 3";letter-spacing:.04em;background:var(--pn);border:1px solid var(--ln);color:var(--mut)}
-.etq.meta1{border-color:var(--acl);color:#ffcfb4;background:color-mix(in srgb,var(--ac) 22%,var(--pn))}
+.etq{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;font:700 12px "Alegreya Sans";letter-spacing:.04em;background:#18100e;border:1px solid #3a2821;color:var(--cinza)}
+.etq.meta1{border-color:var(--brasa);color:#ffcfb4;background:rgba(224,102,42,.14)}
 .etq.pt{border-color:#3d6b4b;color:#c4e6cc;background:#16251b}
-.dur{position:absolute;right:8px;bottom:8px;padding:2px 7px;border-radius:5px;background:rgba(0,0,0,.82);color:#fff;font:700 13px "Source Sans 3"}
-.vazio{margin:40px auto;text-align:center;color:var(--mut);max-width:50ch}
-.vazio b{display:block;font:700 22px Cinzel,serif;color:var(--au);margin-bottom:6px}
-/* forcar busca e buscas ao vivo */
-.forca{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:20px 0 0;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--pn)}
-.forca .msg{flex:1 1 260px;color:var(--mut);font-size:15px;min-height:1.3em}
-.forca .msg.aviso{color:#f0c987}.forca .msg.erro{color:#ff9d8a}.forca .msg.ok{color:var(--ok)}
+.dur{position:absolute;right:8px;bottom:8px;padding:2px 7px;background:rgba(0,0,0,.82);color:#fff;font:700 13px "Alegreya Sans"}
+.vazio{margin:40px auto;text-align:center;color:var(--cinza);max-width:50ch}
+.vazio b{display:block;font:700 22px Cinzel,serif;color:var(--ouro2);margin-bottom:6px}
+/* forçar busca e buscas ao vivo */
+.forca{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0 0;padding:12px 14px;border:1px solid #3a2821;background:linear-gradient(180deg,#1a1110,#110b0a)}
+.forca .msg{flex:1 1 260px;color:var(--cinza);font-size:15px;min-height:1.3em}
+.msg.aviso,.gmsg.aviso{color:#f0c987}.msg.erro{color:#ff9d8a}.msg.ok{color:var(--ok)}
 .gbusca{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
-.gbusca select,.gbusca input{min-height:46px;padding:0 14px;font:600 16px "Source Sans 3";color:var(--ink);background:rgba(var(--sombra),.85);border:1px solid color-mix(in srgb,var(--au) 35%,var(--ln));border-radius:10px;outline:none}
-.gbusca select:focus,.gbusca input:focus{border-color:var(--au)}
+.gbusca select,.gbusca input{min-height:46px;padding:0 14px;font:600 16px "Alegreya Sans";color:var(--osso);background:#150e0d;border:1px solid #3a2821;outline:none;box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
+.gbusca select:focus,.gbusca input:focus{border-color:var(--ouro)}
 .gbusca .btn{flex:0 1 auto;min-width:min(280px,100%)}
-.trava{display:inline-flex;align-items:center;min-height:46px;padding:0 14px;border:1px solid var(--ln);border-radius:10px;color:var(--au);font:700 15px "Source Sans 3";background:var(--pn)}
-.gmsg{color:var(--mut);margin:6px 0 14px;min-height:1.3em;font-size:15px}
+.trava{display:inline-flex;align-items:center;min-height:46px;padding:0 14px;border:1px solid var(--bronze);color:var(--ouro2);font:700 15px Cinzel,serif;background:linear-gradient(180deg,#2a1c14,#140d0a)}
+.gmsg{color:var(--cinza);margin:6px 0 14px;min-height:1.3em;font-size:15px}
 .ysub{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-/* PoE2: meta do momento, passos, filtros */
-.metafaixa{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.metafaixa button{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;border:1px solid var(--ln);background:linear-gradient(180deg,var(--pn2),var(--pn));color:var(--ink);font:600 14px "Source Sans 3";cursor:pointer;text-align:left;transition:border-color .16s,box-shadow .16s}
-.metafaixa button:hover{border-color:var(--au);box-shadow:0 4px 16px -6px var(--glow)}
-.metafaixa button[aria-pressed=true]{border-color:var(--acl);box-shadow:0 0 14px var(--glow)}
-.metafaixa small{display:block;color:var(--mut);font-size:12px}
-.metafaixa .pc{font:900 17px Cinzel,serif;color:var(--acl)}
+/* PoE2: meta do momento em barras */
+.metabarras{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:4px 26px;margin-top:10px}
+.meta-barra{display:grid;grid-template-columns:minmax(120px,170px) 1fr 58px;gap:10px;align-items:center;width:100%;padding:5px 8px;font-size:14.5px;text-align:left;color:#cdbba6;background:none;border:1px solid transparent}
+.meta-barra small{display:block;color:#8a7461;font-size:12.5px;line-height:1.1}
+.meta-barra .trilho{height:12px;background:#1c1210;border:1px solid #3a2821}
+.meta-barra .trilho i{display:block;height:100%;background:linear-gradient(90deg,#5a120c,#c22a17,#e0662a)}
+.meta-barra .pct{text-align:right;color:var(--ouro2);font-weight:700}
+.meta-barra:hover{border-color:#3a2821;background:rgba(255,255,255,.02);color:var(--osso)}
+.meta-barra[aria-pressed=true],.meta-barra.sua{color:#fff0d6;font-weight:700;border-color:var(--bronze);background:rgba(224,102,42,.08)}
+.meta-barra[aria-pressed=true] .trilho,.meta-barra.sua .trilho{border-color:var(--ouro)}
+div.meta-barra{cursor:default}
 .passos{counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 0;padding:0;list-style:none}
-.passos li{counter-increment:p;position:relative;padding:16px 14px 14px 58px;border:1px solid var(--ln);border-radius:12px;background:linear-gradient(180deg,var(--pn2),var(--pn));font-size:15px;color:#e2d6c2}
-.passos li::before{content:counter(p);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:900 16px Cinzel,serif;color:#1a0f08;background:linear-gradient(180deg,#e6c27a,#a77a2e)}
-.passos b{display:block;color:var(--au);font-size:16px;margin-bottom:2px}
+.passos li{counter-increment:p;position:relative;padding:16px 14px 14px 60px;border:1px solid #3a2821;background:linear-gradient(180deg,#1a1110,#110b0a);font-size:15px;color:#d8c6b1}
+.passos li::before{content:counter(p);position:absolute;left:14px;top:14px;width:32px;height:32px;display:grid;place-items:center;font:900 16px Cinzel,serif;color:#1a0f08;background:radial-gradient(circle at 40% 30%,#fff1b8,#e0a93a 55%,#8a5a12);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.passos b{display:block;color:var(--ouro2);font-size:16px;margin-bottom:2px}
 .canais{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.canais a{padding:6px 12px;border:1px solid var(--ln);border-radius:999px;text-decoration:none;font-size:14px;background:var(--pn);color:#e6d6bd}
-.canais a:hover{border-color:var(--au);color:var(--au)}
-footer{border-top:1px solid var(--ln);padding:26px max(5vw,16px) 40px;text-align:center;color:var(--mut);font-size:14px}
-footer b{color:var(--au);font-family:Cinzel,serif}
-@media(max-width:700px){
+.canais a{padding:6px 12px;border:1px solid #3a2821;text-decoration:none;font-size:14px;background:#18100e;color:#e6d6bd;clip-path:var(--chanfro)}
+.canais a:hover{border-color:var(--ouro);color:var(--ouro2)}
+footer{border-top:1px solid var(--linha);margin-top:46px;padding:22px 0 0;color:#8a7461;font-size:14px}
+footer b{color:var(--ouro);font-family:Cinzel,serif}
+
+/* ===== PoE 2: Sua build (PoB) ===== */
+.colar{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;margin:18px 0 22px}
+.caixa{padding:18px;background:#150e0d;border:1px solid #3a2821;box-shadow:inset 0 2px 10px rgba(0,0,0,.6)}
+.caixa label{display:block;font:700 17px Cinzel,serif;color:var(--ouro2);margin-bottom:8px}
+.caixa textarea{width:100%;height:96px;resize:vertical;padding:10px 12px;background:#0e0908;border:1px solid #3a2821;color:var(--osso);font:14px/1.4 Consolas,monospace}
+.caixa textarea:focus{outline:none;border-color:var(--ouro)}
+.caixa .acoes{flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding:0}
+.caixa .acoes .btn{flex:none}
+.caixa .msg{font-size:14.5px;color:var(--cinza);flex:1 1 220px}
+.como{padding:16px 18px;border:1px solid #33231d;background:linear-gradient(180deg,#1a1110,#110b0a)}
+.como h3{font:700 15px Cinzel,serif;color:var(--ouro2);margin:0 0 8px}
+.como ol{padding-left:20px;margin:0;font-size:14.5px;color:#cdbba6}
+.como li{margin-bottom:4px}
+.como b{color:var(--osso)}
+.ficha{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;margin-bottom:8px}
+.ficha .card{padding:16px 18px}
+.ficha .card h3{font:700 17px Cinzel,serif;color:var(--ouro2);margin:0}
+.ficha hr{border:0;height:1px;margin:10px 0;background:linear-gradient(90deg,transparent,var(--bronze),transparent)}
+.heroi{text-align:center;padding:22px 18px!important}
+.heroi .selo-h{width:96px;height:96px;margin:2px auto 12px;display:grid;place-items:center;font:900 36px Cinzel,serif;color:#fff0d6;
+  background:radial-gradient(circle at 40% 30%,#e0662a,#8e1b12 60%,#3a0a06);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.heroi h3{font:900 24px/1.15 Cinzel,serif!important;color:var(--lendario)!important}
+.heroi .nivel{display:inline-block;margin-top:10px;padding:3px 12px;font:700 14px Cinzel,serif;color:var(--ouro2);border:1px solid var(--bronze)}
+.atributos{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:16px;text-align:left}
+.atributos div{display:flex;justify-content:space-between;gap:6px;font-size:14.5px;color:#cdbba6;border-bottom:1px dotted #3a2821;padding:2px 0}
+.atributos b{font-weight:700;color:var(--osso)}
+.atributos .fogo b{color:#ff8a5c}.atributos .gelo b{color:#8ec9ff}.atributos .raio b{color:#ffe36e}.atributos .caos b{color:#d58cff}
+.atributos .baixo b{text-decoration:underline wavy #ff5a3a 1px}
+.dps{margin-top:14px;padding:10px;border:1px solid var(--bronze);background:#1a0f0c}
+.dps small{display:block;font:600 12.5px "Alegreya Sans";color:var(--cinza)}
+.dps strong{font:900 28px Cinzel,serif;color:var(--ouro2)}
+.blocos{display:grid;gap:18px;align-content:start}
+.grupo-gema{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 0;border-bottom:1px dotted #33231d}
+.grupo-gema:last-child{border-bottom:0}
+.gem{padding:3px 10px;font:600 13.5px "Alegreya Sans";border:1px solid;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.gem.ativa{color:#ffe0c4;border-color:#c22a17;background:rgba(142,27,18,.35);font-weight:700}
+.gem.sup{color:#c8d9e8;border-color:#3f5a73;background:rgba(40,70,100,.25)}
+.gem .lv{opacity:.7;font-weight:500;margin-left:4px}
+.gem.principal{box-shadow:inset 0 0 0 1px var(--ouro2);color:#fff}
+.itens{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 14px;font-size:14.5px}
+.itens div{display:flex;flex-direction:column;padding:4px 0;border-bottom:1px dotted #33231d}
+.itens small{color:#8a7461;font-size:12.5px}
+.r-UNIQUE{color:#c79a5b}.r-RARE{color:var(--raro)}.r-MAGIC{color:#8c8cff}.r-NORMAL{color:#d8d0c4}
+.dicas{list-style:none;margin:0;padding:0;font-size:14.5px;color:#cdbba6}
+.dicas li{display:flex;gap:8px;padding:2px 0}
+.dicas li::before{content:"✦";color:var(--brasa)}
+.rodape-ficha{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+/* árvore de passivas */
+.arvore{position:relative;height:min(74vh,760px);min-height:380px;margin-top:12px;border:1px solid var(--linha2);background:#050403;box-shadow:0 0 0 1px #000,inset 0 0 60px #000;overflow:hidden;touch-action:none}
+.arvore canvas{display:block;width:100%;height:100%;cursor:grab}
+.arvore canvas.arrasta{cursor:grabbing}
+.arvore canvas:focus-visible{outline:2px solid var(--ouro2);outline-offset:-2px}
+.arv-ctl{position:absolute;top:10px;left:10px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;max-width:calc(100% - 20px)}
+.arv-ctl .btn{min-height:36px;padding:4px 12px;font-size:13px}
+.arv-ctl input{min-height:36px;width:200px;padding:0 10px;background:rgba(14,9,8,.9);border:1px solid #3a2821;color:var(--osso);font:500 14.5px "Alegreya Sans"}
+.arv-ctl input:focus{outline:none;border-color:var(--ouro)}
+.arv-info{position:absolute;left:10px;bottom:10px;z-index:2;padding:6px 10px;background:rgba(14,9,8,.86);border:1px solid #3a2821;font-size:13.5px;color:var(--cinza);max-width:calc(100% - 20px)}
+.arv-info b{color:var(--ouro2)}
+.arv-dica{position:absolute;z-index:3;max-width:320px;padding:10px 12px;background:linear-gradient(180deg,rgba(23,14,12,.97),rgba(12,8,7,.98));border:1px solid #8a6a3f;box-shadow:0 0 0 1px #000,0 10px 30px #000;pointer-events:none;font-size:14px;color:#cdbba6}
+.arv-dica b{display:block;font:700 15.5px Cinzel,serif;color:var(--ouro2)}
+.arv-dica b.K{color:var(--lendario)}.arv-dica b.n{color:var(--osso)}
+.arv-dica small{display:block;color:#8a7461;margin-bottom:4px}
+.arv-dica ul{margin:4px 0 0;padding:0;list-style:none}
+.arv-dica li{color:#a9b7e6;padding:1px 0}
+.arv-dica .peguei{color:var(--ok);font-weight:700;margin-top:4px}
+.arv-carrega{position:absolute;inset:0;display:grid;place-items:center;color:var(--cinza);font:700 16px Cinzel,serif;z-index:1}
+.arv-resumo{margin-top:10px;color:#cdbba6;font-size:14.5px}
+.arv-resumo b{color:var(--ouro2)}
+
+@media(max-width:1200px){.colar,.ficha{grid-template-columns:1fr}}
+@media(max-width:900px){
+  .pagina{grid-template-columns:1fr}
+  aside{position:static;height:auto;padding:14px 14px 4px;border-right:0;border-bottom:1px solid var(--linha);box-shadow:none}
+  .marca{margin-bottom:12px}.marca svg{width:36px;height:36px}.marca b{font-size:20px}
+  .jogo{margin-bottom:12px}
+  .lado-filtros{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .lado-filtros details,.lado-filtros .extra-lado{grid-column:span 1}
+  .lado-filtros .largo{grid-column:1/-1}
+  .lado-pe{display:none}
+  .centro{padding:0 14px 30px}
+  .titulo{margin:0 -14px 14px;padding:20px 14px 16px;flex-direction:column;align-items:flex-start;gap:10px}
+  .aba{padding:11px 14px 10px;font-size:14.5px}
   .grade{grid-template-columns:minmax(0,1fr)}
-  .capa{min-height:70vh;background-position:33% top}
-  html[data-jogo=poe2] .capa{background-size:170% auto;background-position:-82.6vw -4px}
-  .topo{padding-top:12px}.marca{font-size:11px;letter-spacing:.16em}.marca::before{display:none}
-  .jogos button{padding:0 12px;min-height:40px}
-  .barra .jogos,.barra.rolou .jogos{display:none}      /* celular: o seletor fica so no topo; a barra fica inteira para as abas (nada cortado) */
-  .barra .in{padding-inline:0;gap:8px}
-  .barra .chips,.extra .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 22px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent 100%)}
-  .barra .chips::-webkit-scrollbar,.extra .chips::-webkit-scrollbar{display:none}
-  .barra .chips{flex:1;flex-wrap:wrap;overflow:visible;padding:2px 16px;-webkit-mask-image:none;mask-image:none}      /* abas principais: quebram linha, nenhuma fica cortada */
-  .extra{padding-inline:0}
-  .rot{display:none}
-  .chip{min-height:44px}.barra .chip{padding:0 12px;font-size:14px;min-height:42px}
-  .jogos .l{display:none}.jogos .c{display:inline}
-  .barra .chip{padding:0 11px}
-  .cap h2 .btn{margin-left:0}
+  .metabarras{grid-template-columns:1fr}
+  .meta-barra{grid-template-columns:minmax(110px,140px) 1fr 52px}
+  .arv-ctl input{width:150px}
+  .arvore{height:68vh}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:2.4s!important}.card:hover{transform:none}}
+@media(max-width:520px){.lado-filtros{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:2.4s!important}.mini:hover .play span{transform:none}.btn:active:not(:disabled){transform:none}}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-todas" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2l3 6 6 1-4.5 4.4L17.6 20 12 17l-5.6 3 1.1-6.6L3 9l6-1z"/></symbol>
+  <symbol id="i-barbaro" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 21l9-9M14 12l2-6 5-2-2 5-5 3M3 9c2-1 4-1 6 1M9 10L7 14"/></symbol>
+  <symbol id="i-druida" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21V9M12 9c-4 0-7-3-7-6 4 0 7 2 7 6zM12 12c3 0 6-2 6-5-3 0-6 2-6 5zM8 21h8"/></symbol>
+  <symbol id="i-necro" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M6 10a6 6 0 1112 0v3l-2 2v3H8v-3l-2-2zM9.5 11.5h.01M14.5 11.5h.01M10 18v2M14 18v2"/></symbol>
+  <symbol id="i-feiti" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M13 2L5 14h6l-1 8 8-12h-6z"/></symbol>
+  <symbol id="i-rene" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 20L18 6M14 4h6v6M4 14l6 6M7 17l-3 3"/></symbol>
+  <symbol id="i-espi" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3c3 3 3 6 0 9-3-3-3-6 0-9zM12 12c4 0 7 2 8 6-4 1-7-1-8-6zM12 12c-4 0-7 2-8 6 4 1 7-1 8-6zM12 12v9"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 7v10M8 11h8"/></symbol>
+  <symbol id="i-chama" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21c-4 0-6-3-6-6 0-4 4-6 4-11 3 2 4 5 4 7 1-1 2-2 2-4 2 2 2 5 2 8 0 3-2 6-6 6zM12 21c-1.5 0-2.5-1-2.5-2.5S12 15 12 15s2.5 2 2.5 3.5S13.5 21 12 21z"/></symbol>
+  <symbol id="i-besta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 4l16 16M14 4c4 2 6 4 6 6M4 14c2 4 4 6 6 6M17 4l3 3-3 3M4 17l3 3"/></symbol>
+  <symbol id="i-punho" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 21V11a2 2 0 014 0V9a2 2 0 014 0v1a2 2 0 014 0v5c0 3-2 6-6 6H7zM7 13H5a2 2 0 010-4h2"/></symbol>
+  <symbol id="i-lanca" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 21L17 7M15 3l6 6-3 1-4-4zM6 15l3 3"/></symbol>
+  <symbol id="i-arco" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 3c8 2 14 8 16 16M5 3l16 16M3 12l9-9M12 21l9-9"/></symbol>
+  <symbol id="i-espada" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M14 4h6v6L9 21l-6-6zM6 12l6 6M4 20l2-2"/></symbol>
+  <symbol id="i-site" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 5h16v14H4zM4 9h16M8 7h.01"/></symbol>
+  <symbol id="i-cat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 4h11l3 3v13H5zM9 9h6M9 13h6M9 17h4"/></symbol>
+</svg>
 
-<header class="capa">
-  <div class="topo">
-    <span class="marca">Horadrins</span>
-    <div class="jogos" role="group" aria-label="Escolher o jogo"><button type="button" data-j="d4" aria-pressed="true"><span class="l">Diablo IV</span><span class="c">D4</span></button><button type="button" data-j="poe2" aria-pressed="false"><span class="l">Path of Exile 2</span><span class="c">PoE 2</span></button></div>
+<div class="pagina">
+<aside id="lado" aria-label="Grimório: jogo e filtros">
+  <div class="marca">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d08a"/><stop offset="1" stop-color="#8a5a24"/></linearGradient></defs>
+      <path d="M24 3l17 10v22L24 45 7 35V13z" fill="#1d1311" stroke="url(#gm)" stroke-width="2"/><path d="M24 11l10 6v14l-10 6-10-6V17z" fill="none" stroke="#c22a17" stroke-width="1.6"/><circle cx="24" cy="24" r="4" fill="#e0662a"/></svg>
+    <div><b>Horadrins</b><small>Grimório de builds</small></div>
   </div>
-  <div class="in">
-    <div class="kick" id="kick">Grimório de builds dos Horadrins</div>
-    <h1 id="h1">DIABLO 4 HORADRINS</h1>
-    <p class="sub" id="sub">As builds da temporada atual, separadas por site e por tier, com os vídeos dos criadores.</p>
-    <div class="busca">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Procure build, classe ou criador (ex.: flurry, bárbaro, rob)" aria-label="Procurar build" autocomplete="off">
-    </div>
-    <div class="nums" id="nums"></div>
+  <div class="jogo" role="group" aria-label="Escolher o jogo">
+    <button type="button" class="medalha" data-j="d4" aria-pressed="true">Diablo IV<small>temporada atual</small></button>
+    <button type="button" class="medalha" data-j="poe2" aria-pressed="false">PoE 2<small>Path of Exile 2</small></button>
   </div>
-</header>
+  <div class="lado-filtros" id="filtrosLado"></div>
+  <p class="lado-pe">Mantido pelo Geralt · atualiza sozinho.</p>
+</aside>
 
-<nav class="barra" id="barra" aria-label="Abas do grimório">
-  <div class="in">
-    <div class="chips" id="fview"></div>
-    <div class="jogos" role="group" aria-label="Escolher o jogo"><button type="button" data-j="d4" aria-pressed="true"><span class="l">Diablo IV</span><span class="c">D4</span></button><button type="button" data-j="poe2" aria-pressed="false"><span class="l">Path of Exile 2</span><span class="c">PoE 2</span></button></div>
-  </div>
-</nav>
-<nav class="extra" id="extra" aria-label="Filtros">
-  <div class="linha" id="fsite"></div>
-  <div class="linha" id="fcls"></div>
-  <div class="linha" id="fasc"></div>
-  <div class="linha" id="ftier"></div>
-</nav>
-
-<main id="main"><div class="vazio"><b>Abrindo o grimório…</b>carregando as builds.</div></main>
-
-<footer id="rodape">Mantido pelo <b>Geralt</b> para o grupo DIABLO 4 HORADRINS · dados de D4Builds, Maxroll, D4Guides e InfinityBuilds · glitchs do YouTube (SliverOfTime, TheBugWarrior) e do Bilibili · vídeos do YouTube por tema · atualizado sozinho.</footer>
+<main class="centro">
+  <header class="titulo">
+    <div><div class="kick" id="kick">Grimório de builds dos Horadrins</div><h1 id="h1">DIABLO 4 HORADRINS</h1>
+      <p id="sub">As builds da temporada atual, separadas por site e por tier, com os vídeos dos criadores.</p><div class="nums" id="nums"></div></div>
+    <span class="temporada" id="temp" hidden></span>
+  </header>
+  <nav class="abas" role="tablist" id="fview" aria-label="Abas do grimório"></nav>
+  <label class="busca" id="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Procure build, classe ou criador (ex.: flurry, bárbaro, rob)" aria-label="Procurar build" autocomplete="off"></label>
+  <div id="main" role="tabpanel"><div class="vazio"><b>Abrindo o grimório…</b>carregando as builds.</div></div>
+  <footer id="rodape">Mantido pelo <b>Geralt</b> para o grupo DIABLO 4 HORADRINS · dados de D4Builds, Maxroll, D4Guides e InfinityBuilds · glitchs do YouTube (SliverOfTime, TheBugWarrior) e do Bilibili · vídeos do YouTube por tema · atualizado sozinho.</footer>
+</main>
+</div>
 
 <script>
 {
@@ -227,6 +365,8 @@ const SITES_D4={d4builds:['D4Builds','Tier list e builds do Rob2628 e de outros 
 const ORD_D4=['d4builds','maxroll','infinitybuilds','d4guides'];
 const CLS_D4={Barbarian:'Bárbaro',Druid:'Druida',Necromancer:'Necromante',Rogue:'Ladino',Sorcerer:'Feiticeiro',Spiritborn:'Spiritborn',Paladin:'Paladino',Warlock:'Bruxo'};
 const CLS_P={Warrior:'Guerreiro',Huntress:'Caçadora',Sorceress:'Feiticeira',Mercenary:'Mercenário',Monk:'Monge',Druid:'Druida',Ranger:'Patrulheira',Witch:'Bruxa',Duelist:'Duelista',Shadow:'Sombra',Marauder:'Salteador',Templar:'Templária'};
+const ICO={Barbarian:'barbaro',Warrior:'barbaro',Marauder:'barbaro',Druid:'druida',Necromancer:'necro',Witch:'necro',Sorcerer:'feiti',Sorceress:'feiti',Rogue:'rene',Shadow:'rene',
+  Ranger:'arco',Spiritborn:'espi',Huntress:'lanca',Paladin:'escudo',Templar:'escudo',Warlock:'chama',Mercenary:'besta',Monk:'punho',Duelist:'espada'};
 const CATS_P=[['league starter','Início de liga'],['endgame','Endgame'],['leveling','Leveling']];
 const TIERS=['S','A','B','C','D',''];
 const YCATS=[['builds','Builds'],['tutoriais','Tutoriais'],['dicas','Dicas'],['glitchs','Glitchs']];
@@ -252,21 +392,26 @@ const dd=d=>d?String(d).split('-').reverse().slice(0,2).join('/'):'';
 const dataBr=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(d||'');return m?m[3]+'/'+m[2]+'/'+m[1]:(d||'')};
 const mil=n=>n>=10000?Math.round(n/1000)+' mil':n>=1000?(n/1000).toFixed(1).replace('.',',')+' mil':String(n);
 const enc=encodeURIComponent,sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const ico=c=>`<svg aria-hidden="true"><use href="#i-${ICO[c]||'todas'}"/></svg>`;
+const pctN=p=>{const n=parseFloat(String(p??'').replace('%','').replace(',','.'));return isFinite(n)?n:0};
+const pctTxt=p=>String(pctN(p)).replace('.',',')+'%';
 let jogo='d4',D=[],DJ={},P=null,G=null,Y=null,yN=+(localStorage.getItem('ytN')||20);
 if(![10,20,30,40].includes(yN))yN=20;
 const yCache={};
-const E={d4:{view:'builds',site:'todos',cls:'todas',so:''},poe2:{view:'builds',site:'todos',cls:'todas',asc:'todas',so:'',cat:'',ft:'todos'}};
+const E={d4:{view:'builds',site:'todos',cls:'todas',so:'',vid:false},poe2:{view:'builds',site:'todos',cls:'todas',asc:'todas',so:'',vid:false,cat:'',ft:'todos'}};
 const mkU=id=>({gSel:id,gQ:'',gRes:null,gMsg:'',gGr:null,grMsg:'',grBusy:false,ySel:id,yCat:'builds',yJ:'',yX:'',yRes:null,yMsg:'',gyRes:null,gyMsg:'',tent:{}});
 const U={d4:mkU('diablo_4'),poe2:mkU('path_of_exile_2')};
 const FZ={d4:{busy:false,msg:'',tipo:'',cd:{}},poe2:{busy:false,msg:'',tipo:'',cd:{}}};
 const VR={res:null,msg:'',busy:false};
+const ABERTO={};                       /* seções da barra lateral abertas/fechadas (lembra a escolha) */
+const CEL=matchMedia('(max-width:900px)');
 const e=()=>E[jogo],u=()=>U[jogo];
 const SS=()=>jogo==='poe2'?((P&&P.sites)||{}):SITES_D4;
 const ORD=()=>jogo==='poe2'?Object.keys(SS()).filter(k=>((P&&P.itens)||[]).some(i=>i.s===k)):ORD_D4;      /* poe.ninja so da a meta: sem botao de site vazio */
 const CL=()=>jogo==='poe2'?CLS_P:CLS_D4;
 const DADOS=()=>jogo==='poe2'?((P&&P.itens)||[]):D;
 const sn=s=>(SS()[s]||[s])[0];
-const q=document.getElementById('q'),main=document.getElementById('main');
+const q=document.getElementById('q'),main=document.getElementById('main'),lado=document.getElementById('filtrosLado');
 const URLDADOS={d4:()=>API?API+'/builds/dados.json':'dados.json',poe2:()=>API?API+'/builds/poe2.json':'poe2.json'};
 /* ---------- rota ---------- */
 function lerHash(){
@@ -274,6 +419,7 @@ function lerHash(){
   if(h==='poe2'||h.startsWith('poe2/')){
     jogo='poe2';const r=h.slice(5).replace(/^\//,''),x=E.poe2;
     if(r==='filtros')x.view='filtros';
+    else if(r==='sua-build'||r==='pob')x.view='pob';
     else if(r==='glitchs'||r==='chineses')x.view='glitchs';
     else if(r.startsWith('youtube')||r==='guias'){x.view='youtube';const c=r.split('-')[1];if(YCATS.some(y=>y[0]===c))U.poe2.yCat=c}
     else{x.view='builds';x.site=(r&&P&&P.sites&&P.sites[r])?r:'todos'}
@@ -287,47 +433,61 @@ function lerHash(){
 function hashAtual(){
   const x=e(),p=jogo==='poe2'?'poe2':'';
   if(x.view==='builds')return jogo==='poe2'?(x.site==='todos'?'poe2':'poe2/'+x.site):(x.site==='todos'?'':x.site);
-  const v=x.view==='youtube'?'youtube-'+u().yCat:x.view;
+  const v=x.view==='youtube'?'youtube-'+u().yCat:x.view==='pob'?'sua-build':x.view;
   return p?p+'/'+v:v;
 }
 function setHash(){history.replaceState(null,'',hashAtual()?'#'+hashAtual():location.pathname+location.search)}
 function ir(j){if(j===jogo)return;jogo=j;document.documentElement.dataset.jogo=jogo;q.value='';history.pushState(null,'',hashAtual()?'#'+hashAtual():location.pathname+location.search);desenhar();scrollTo({top:0})}
-/* ---------- cabecalho e filtros ---------- */
+/* ---------- cabeçalho e filtros ---------- */
 function cabecalho(){
   const J=JG[jogo];document.title=J.doc;document.getElementById('h1').textContent=J.titulo;document.getElementById('kick').textContent=J.kick;q.placeholder=J.ph;
-  document.querySelectorAll('.jogos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===jogo));
-  const sub=document.getElementById('sub'),nums=document.getElementById('nums'),rod=document.getElementById('rodape');
+  document.querySelectorAll('[data-j]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===jogo));
+  const sub=document.getElementById('sub'),nums=document.getElementById('nums'),rod=document.getElementById('rodape'),tp=document.getElementById('temp');
   if(jogo==='d4'){
     const vid=D.filter(i=>(i.v||[]).some(v=>v[1])).length;
-    sub.textContent=D.length?`Temporada ${DJ.temporada||'atual'} · ${D.length} builds de 4 sites, separadas por site e por tier, com os vídeos dos criadores.`:'As builds da temporada atual, separadas por site e por tier, com os vídeos dos criadores.';
+    sub.textContent=D.length?`${D.length} builds de 4 sites, separadas por site e por tier, com os vídeos dos criadores.`:'As builds da temporada atual, separadas por site e por tier, com os vídeos dos criadores.';
     nums.innerHTML=D.length?`<span><b>${D.length}</b> builds</span><span><b>${vid}</b> com vídeo</span><span>Atualizado em <b>${esc(DJ.atualizado||'')}</b></span>`:'';
+    tp.hidden=!D.length;tp.textContent='Temporada '+(DJ.temporada||'atual');
     rod.innerHTML='Mantido pelo <b>Geralt</b> para o grupo DIABLO 4 HORADRINS · dados de D4Builds, Maxroll, D4Guides e InfinityBuilds · glitchs do YouTube (SliverOfTime, TheBugWarrior) e do Bilibili · vídeos do YouTube por tema · atualizado sozinho.';
   }else{
     const it=(P&&P.itens)||[],vid=it.filter(i=>(i.v||[]).some(v=>v[1])).length,ns=ORD().length;
-    sub.textContent=it.length?`${P.liga?'Liga '+P.liga+' · ':''}${it.length} builds de ${ns} sites, com tier, ascensão, meta do momento, filtros de loot e vídeos dos criadores.`:'Builds, filtros de loot e vídeos de Path of Exile 2, no mesmo grimório.';
+    sub.textContent=e().view==='pob'?'Cole o código do Path of Building e veja a sua build arrumada, a árvore de passivas e a comparação com as ascendências mais jogadas da liga.'
+      :it.length?`${it.length} builds de ${ns} sites, com tier, ascensão, meta do momento, filtros de loot e vídeos dos criadores.`:'Builds, filtros de loot e vídeos de Path of Exile 2, no mesmo grimório.';
     nums.innerHTML=it.length?`<span><b>${it.length}</b> builds</span><span><b>${vid}</b> com vídeo</span>${P.atualizado?`<span>Atualizado em <b>${esc(P.atualizado)}</b></span>`:''}`:'';
-    rod.innerHTML=`Mantido pelo <b>Geralt</b> para o grupo DIABLO 4 HORADRINS · builds de Path of Exile 2 de ${Object.values(SS()).map(x=>esc(x[0])).join(', ')||'vários sites'} · vídeos do YouTube dos criadores · filtros de loot · atualizado sozinho.`;
+    tp.hidden=!(P&&P.liga);tp.textContent=P&&P.liga?'Liga '+P.liga:'';
+    rod.innerHTML=`Mantido pelo <b>Geralt</b> para o grupo DIABLO 4 HORADRINS · builds de Path of Exile 2 de ${Object.values(SS()).map(x=>esc(x[0])).join(', ')||'vários sites'} · vídeos do YouTube dos criadores · filtros de loot · árvore de passivas do Path of Building (código aberto) · atualizado sozinho.`;
   }
 }
-const chipsDe=(id,rot,html)=>{const el=document.getElementById(id);el.hidden=!html;el.innerHTML=html?`<span class="rot">${rot}</span><div class="chips">${html}</div>`:''};
 const chip=(at,val,txt,on,cls)=>`<button type="button" class="chip${cls?' '+cls:''}" data-${at}="${esc(val)}" aria-pressed="${on}">${txt}</button>`;
+const placa=(at,val,ic,txt,n,on)=>`<button type="button" class="placa" data-${at}="${esc(val)}" aria-pressed="${on}">${ic}<span>${txt}</span>${n!=null?`<span class="n">${n}</span>`:''}</button>`;
+function secao(id,titulo,html,largo){
+  if(!html)return '';
+  const k=jogo+':'+id,ab=ABERTO[k]!==undefined?ABERTO[k]:!CEL.matches;
+  return `<details data-sec="${k}"${ab?' open':''}${largo?' class="largo"':''}><summary><div class="orn"><span>${titulo}</span></div></summary>${html}</details>`;
+}
 function filtros(){
-  const x=e(),vs=jogo==='poe2'?[['builds','⚔ Builds'],['youtube','▶ Guias & Vídeos'],['glitchs','Glitchs'],['filtros','◎ Filtros de loot']]
-    :[['builds','⚔ Builds'],['glitchs','Glitchs']].concat((Y&&Y.ativo===false)?[]:[['youtube','▶ YouTube']]);
-  document.getElementById('fview').innerHTML=vs.map(v=>chip('v',v[0],v[1],v[0]===x.view)).join('');
-  const ext=document.getElementById('extra');
-  if(x.view!=='builds'){ext.hidden=true;['fsite','fcls','fasc','ftier'].forEach(i=>chipsDe(i,'',''));document.querySelector('.busca').hidden=true;return}
-  ext.hidden=false;document.querySelector('.busca').hidden=false;
-  const dados=DADOS(),cont=s=>dados.filter(i=>s==='todos'||i.s===s).length;
-  chipsDe('fsite','Site',['todos',...ORD()].map(s=>chip('s',s,`${s==='todos'?'Todos os sites':esc(sn(s))}<span class="n">· ${cont(s)}</span>`,s===x.site)).join(''));
+  const x=e(),vs=jogo==='poe2'?[['builds','Builds'],['pob','Sua build',1],['youtube','Guias & Vídeos'],['glitchs','Glitchs'],['filtros','Filtros de loot']]
+    :[['builds','Builds'],['glitchs','Glitchs']].concat((Y&&Y.ativo===false)?[]:[['youtube','YouTube']]);
+  document.getElementById('fview').innerHTML=vs.map(v=>`<button type="button" class="aba" role="tab" data-v="${v[0]}" aria-selected="${v[0]===x.view}">${v[1]}${v[2]?'<span class="novo">novo</span>':''}</button>`).join('');
+  const busca=document.getElementById('busca');
+  if(x.view!=='builds'){
+    busca.hidden=true;
+    const nota={glitchs:'Glitchs: a lista guardada atualiza sozinha e os botões buscam na hora.',youtube:'Vídeos em português primeiro. Escolha a categoria nas lâminas acima da lista.',
+      filtros:'Filtros de loot: editores, filtros prontos e o passo a passo.',pob:'Cole o código do Path of Building: a ficha e a árvore aparecem ao lado. Tudo roda no seu navegador.'}[x.view]||'';
+    lado.innerHTML=`<p class="lado-nota largo">${esc(nota)} Os filtros de classe e tier ficam na aba <b>Builds</b>.</p>`;return}
+  busca.hidden=false;
+  const dados=DADOS(),noSite=dados.filter(i=>x.site==='todos'||i.s===x.site),cont=s=>dados.filter(i=>s==='todos'||i.s===s).length;
+  let h=secao('site','Site',['todos',...ORD()].map(s=>placa('s',s,'<svg aria-hidden="true"><use href="#i-site"/></svg>',s==='todos'?'Todos os sites':esc(sn(s)),cont(s),s===x.site)).join(''));
   const cs=Object.keys(CL()).filter(c=>dados.some(i=>i.c===c));
-  chipsDe('fcls','Classe',chip('c','todas','Todas as classes',x.cls==='todas')+cs.map(c=>chip('c',c,esc(CL()[c]),x.cls===c)).join(''));
+  h+=secao('cls','Classe',placa('c','todas',ico(''),'Todas',noSite.length,x.cls==='todas')+cs.map(c=>placa('c',c,ico(c),esc(CL()[c]),noSite.filter(i=>i.c===c).length,x.cls===c)).join(''));
   if(jogo==='poe2'&&x.cls!=='todas'){
     const as=[...new Set(dados.filter(i=>i.c===x.cls&&i.asc).map(i=>i.asc))].sort();
-    chipsDe('fasc','Ascensão',as.length?chip('a','todas','Todas',x.asc==='todas')+as.map(a=>chip('a',a,esc(a),x.asc===a)).join(''):'');
-  }else chipsDe('fasc','','');
-  chipsDe('ftier','Filtrar',['S','A','B'].map(t=>chip('t',t,'Tier '+t,x.so===t,'t')).join('')
-    +(jogo==='poe2'?CATS_P.map(c=>chip('k',c[0],c[1],x.cat===c[0],'t')).join(''):'')+chip('t','v','▶ Só com vídeo',x.so==='v','t'));
+    if(as.length)h+=secao('asc','Ascensão',placa('a','todas',ico(x.cls),'Todas',null,x.asc==='todas')+as.map(a=>placa('a',a,ico(x.cls),esc(a),noSite.filter(i=>i.asc===a).length,x.asc===a)).join(''));
+  }
+  h+=secao('tier','Tier',['S','A','B'].map(t=>placa('t',t,`<span class="gema t${t}">${t}</span>`,'Tier '+t,noSite.filter(i=>i.t===t).length,x.so===t)).join(''));
+  if(jogo==='poe2')h+=secao('cat','Momento',CATS_P.map(c=>placa('k',c[0],'<svg aria-hidden="true"><use href="#i-cat"/></svg>',c[1],noSite.filter(i=>i.cat===c[0]).length,x.cat===c[0])).join(''));
+  h+=`<div class="extra-lado largo"><div class="orn"><span>Extra</span></div><button type="button" class="chave" data-vid="1" aria-pressed="${!!x.vid}">Só com vídeo<i aria-hidden="true"></i></button></div>`;
+  lado.innerHTML=h;
 }
 /* ---------- builds ---------- */
 function bate(i,k){if(!k)return true;const tr=jogo==='poe2'?TRAD_P:TRAD;
@@ -336,31 +496,31 @@ function bate(i,k){if(!k)return true;const tr=jogo==='poe2'?TRAD_P:TRAD;
 function card(i){
   const vids=(i.v||[]).filter(v=>v[1]),agora=(i.v||[]).find(v=>/currently play|jogando agora/i.test(v[0]));
   const pri=(agora&&agora[1]?agora:vids[0]),link=(agora&&agora[2])||i.u,cn=CL()[i.c]||i.c||'';
-  const tier=i.t?`<span class="tb tierm t${i.t}">${i.t}</span>`:'';
-  const mini=pri?`<a class="mini" href="${esc(yt(pri[1]))}" target="_blank" rel="noopener" aria-label="Ver o vídeo de ${esc(i.n)}"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(pri[1])}/mqdefault.jpg" alt="">${tier}<span class="play"><span></span></span></a>`
-    :`<div class="mini vazia"><b>${esc((i.asc||cn||'?').slice(0,1))}</b>${tier}<em>Sem vídeo</em></div>`;
+  const mini=pri?`<a class="mini" href="${esc(yt(pri[1]))}" target="_blank" rel="noopener" aria-label="Ver o vídeo de ${esc(i.n)}"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(pri[1])}/mqdefault.jpg" alt=""><span class="play"><span></span></span></a>`
+    :`<div class="mini vazia"><b>${esc((i.asc||cn||'?').slice(0,1))}</b><em>Sem vídeo</em></div>`;
   const comVars=jogo==='poe2'?(i.v||[]).length>1:(i.s==='d4builds'&&(i.v||[]).length>1);
   const vars=comVars?`<div class="vars">${i.v.map(v=>`<a class="${/currently play/i.test(v[0])?'agora':''}" href="${esc(v[2]||yt(v[1]))}" target="_blank" rel="noopener">${esc(v[0].replace(/\(Currently Play\w*\)/i,'(jogando agora)'))}${v[1]?' ▶':''}</a>`).join('')}</div>`:'';
   const extra=[i.p&&'push '+i.p,i.l&&'leveling '+i.l].filter(Boolean).join(' · ');
   const catn=(CATS_P.find(c=>c[0]===i.cat)||[])[1];
   const etq=(i.m?`<span class="etq meta1" title="Presença no meta do momento">meta ${esc(String(i.m).replace(/%$/,''))}%</span>`:'')+(catn?`<span class="etq">${esc(catn)}</span>`:'');
-  return `<article class="card">${mini}<div class="corpo"><h3>${esc(i.n)}</h3>
-    <div class="meta"><span class="site">${esc(sn(i.s))}</span><span>${esc(cn)}${i.asc?' · '+esc(i.asc):''}</span>${i.a?`<span>por ${esc(i.a)}</span>`:''}${extra?`<span>${esc(extra)}</span>`:''}</div>${etq?`<div class="meta">${etq}</div>`:''}${vars}
-    <div class="acoes"><a class="btn sec" href="${esc(link)}" target="_blank" rel="noopener">Abrir build</a>${pri?`<a class="btn prim" href="${esc(yt(pri[1]))}" target="_blank" rel="noopener">▶ Vídeo</a>`:'<span class="btn sem">Sem vídeo</span>'}</div></div></article>`;
+  return `<article class="card">${mini}<div class="corpo"><div class="topo"><span class="gema t${i.t||'X'}" title="${i.t?'Tier '+esc(i.t):'Sem tier'}">${esc(i.t||'–')}</span><div><h3 class="lend">${esc(i.n)}</h3><div class="tipo">${esc(cn)}${i.asc?' · '+esc(i.asc):''}${i.t?' · tier '+esc(i.t):''}</div></div></div><hr>
+    <div class="meta"><span class="site">${esc(sn(i.s))}</span>${i.a?`<span>por ${esc(i.a)}</span>`:''}${extra?`<span>${esc(extra)}</span>`:''}</div>${etq?`<div class="meta">${etq}</div>`:''}${vars}
+    <div class="acoes"><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Abrir build</a>${pri?`<a class="btn prim" href="${esc(yt(pri[1]))}" target="_blank" rel="noopener">▶ Vídeo</a>`:'<span class="btn sem">Sem vídeo</span>'}</div></div></article>`;
 }
 function faixaMeta(){
   const m=(P&&P.meta)||[];if(jogo!=='poe2'||!m.length)return '';
-  return `<section class="cap" style="margin-top:22px"><h2 style="font-size:22px">Meta do momento <small>ascensões mais jogadas agora</small></h2><div class="metafaixa">${m.slice(0,10).map(x=>
-    `<button type="button" data-meta="${esc(x.c)}|${esc(x.asc)}" aria-pressed="${e().asc===x.asc&&e().cls===x.c}"><span class="pc">${esc(String(x.pct).replace(/%$/,''))}%</span><span>${esc(x.asc)}<small>${esc(CLS_P[x.c]||x.c)}</small></span></button>`).join('')}</div></section>`;
+  const l=m.slice(0,10),max=Math.max(...l.map(x=>pctN(x.pct)),1);
+  return `<section class="cap"><h2>Meta do momento <small>ascendências mais jogadas agora, do poe.ninja · clique para filtrar</small></h2><div class="fio"></div><div class="metabarras">${l.map(x=>
+    `<button type="button" class="meta-barra" data-meta="${esc(x.c)}|${esc(x.asc)}" aria-pressed="${e().asc===x.asc&&e().cls===x.c}"><span>${esc(x.asc)}<small>${esc(CLS_P[x.c]||x.c)}</small></span><span class="trilho" aria-hidden="true"><i style="width:${(pctN(x.pct)/max*100).toFixed(1)}%"></i></span><span class="pct">${esc(pctTxt(x.pct))}</span></button>`).join('')}</div></section>`;
 }
 const fmtEspera=ms=>{const s=Math.ceil(ms/1000);return s>=120?Math.ceil(s/60)+' min':s>=60?'1 min':s+' s'};
 function forcaHtml(){
-  return `<div class="forca" id="forca"><button type="button" class="btn sec" id="fbtn" data-forca="${esc(e().site)}">↻ Forçar busca agora</button>
+  return `<div class="forca" id="forca"><button type="button" class="btn" id="fbtn" data-forca="${esc(e().site)}">↻ Forçar busca agora</button>
     ${jogo==='poe2'?'<button type="button" class="btn ghost" id="vrbtn">▶ Vídeos de build mais recentes</button>':''}
     <div class="msg" id="fmsg" role="status" aria-live="polite"></div></div>`;
 }
 function pintarForca(){
-  const f=FZ[jogo],s=e().site,agora=Date.now();
+  const f=FZ[jogo],agora=Date.now();
   document.querySelectorAll('[data-forca]').forEach(b=>{
     const site=b.dataset.forca,cd=(f.cd[site]||0)-agora,grande=b.id==='fbtn',meu=f.busy&&(f.alvo===site||f.alvo==='todos');
     const nome=site==='todos'?'todos os sites':sn(site);
@@ -369,7 +529,7 @@ function pintarForca(){
     if(!grande&&!meu&&!(cd>0))b.title='Pede ao PC do Geralt para reler '+nome+' agora';
     if(f.busy&&!meu&&!grande)b.textContent='↻ Atualizar este site';
   });
-  const m=document.getElementById('fmsg');if(m){m.textContent=f.msg||'Pede ao PC do Geralt para reler o site agora e atualizar a lista.';m.className='msg '+(f.tipo||'')}
+  const m=document.getElementById('fmsg');if(m){m.textContent=f.msg||'A lista atualiza sozinha a cada 12 horas. O botão pede ao PC do Geralt para reler o site agora.';m.className='msg '+(f.tipo||'')}
   const tem=f.busy||Object.values(f.cd).some(t=>t>agora);
   if(tem&&!pintarForca.t)pintarForca.t=setInterval(pintarForca,1000);
   if(!tem&&pintarForca.t){clearInterval(pintarForca.t);pintarForca.t=0}
@@ -419,7 +579,7 @@ async function recarregar(J){
 function secoes(it){
   const x=e(),grupo=ORD().filter(s=>it.some(i=>i.s===s));
   return grupo.map(s=>{const da=it.filter(i=>i.s===s);
-    return `<section class="cap" id="cap-${esc(s)}"><h2>${esc(sn(s))} <small>${da.length} builds · ${da.filter(i=>(i.v||[]).some(v=>v[1])).length} com vídeo</small>${x.site==='todos'?`<button type="button" class="btn ghost peq" data-forca="${esc(s)}">↻ Atualizar este site</button>`:''}</h2><p class="desc">${esc((SS()[s]||[])[1]||'')}</p><div class="orn"></div>`
+    return `<section class="cap" id="cap-${esc(s)}"><h2>${esc(sn(s))} <small>${da.length} builds · ${da.filter(i=>(i.v||[]).some(v=>v[1])).length} com vídeo</small>${x.site==='todos'?`<button type="button" class="btn ghost peq" data-forca="${esc(s)}">↻ Atualizar este site</button>`:''}</h2><p class="desc">${esc((SS()[s]||[])[1]||'')}</p><div class="fio"></div>`
       +TIERS.filter(t=>da.some(i=>(i.t||'')===t)).map(t=>`<div class="tierh"><span class="tb t${t||'X'}">${t||'–'}</span>${t?'Tier '+t:'Sem tier nesta temporada'}</div><div class="grade">${da.filter(i=>(i.t||'')===t).map(card).join('')}</div>`).join('')
       +'</section>'}).join('');
 }
@@ -431,7 +591,7 @@ function cardV(x){
 const porData=l=>l.slice().sort((a,b)=>String(b.data||'').localeCompare(String(a.data||'')));
 const vrGuardados=()=>((P&&P.videos&&P.videos.itens)||[]);
 function recentesHtml(){
-  return `<section class="cap" id="recentes"><h2>Vídeos de build mais recentes <small>canais de criadores de PoE2</small></h2><p class="desc">Os vídeos de build mais novos dos canais acompanhados pelo Geralt, o mais recente primeiro. Os em português aparecem marcados.</p><div class="orn"></div>
+  return `<section class="cap" id="recentes"><h2>Vídeos de build mais recentes <small>canais de criadores de PoE2</small></h2><p class="desc">Os vídeos de build mais novos dos canais acompanhados pelo Geralt, o mais recente primeiro. Os em português aparecem marcados.</p><div class="fio"></div>
     <div class="gbusca"><button type="button" class="btn prim${VR.busy?' load':''}" id="vrbtn2"${VR.busy?' disabled':''}>${VR.busy?'Buscando os vídeos…':'Buscar os vídeos mais recentes'}</button></div>
     <div class="gmsg" role="status" aria-live="polite">${esc(VR.msg||(vrGuardados().length?`Lista guardada em ${(P.videos||{}).atualizado||'—'}. Atualiza sozinha a cada 3 horas; o botão busca agora.`:'Clique para o Geralt listar agora os vídeos novos.'))}</div>
     <div class="grade">${(()=>{const l=VR.res||vrGuardados();return (VR.res||l.length)?(porData(l).map(cardV).join('')||'<div class="vazio"><b>Nada achado</b>Nenhum vídeo recente encontrado.</div>'):''})()}</div></section>`;
@@ -448,7 +608,7 @@ function desenharB(){
   filtros();
   const x=e(),k=sem(q.value.trim());
   const it=DADOS().filter(i=>(x.site==='todos'||i.s===x.site)&&(x.cls==='todas'||i.c===x.cls)&&(jogo!=='poe2'||x.asc==='todas'||i.asc===x.asc)&&(!x.cat||i.cat===x.cat)
-    &&(!x.so||(x.so==='v'?(i.v||[]).some(v=>v[1]):i.t===x.so))&&bate(i,k));
+    &&(!x.so||i.t===x.so)&&(!x.vid||(i.v||[]).some(v=>v[1]))&&bate(i,k));
   if(jogo==='poe2'&&!P){main.innerHTML='<div class="vazio"><b>Abrindo o grimório…</b>carregando as builds de Path of Exile 2.</div>';return}
   const base=forcaHtml()+faixaMeta();
   main.innerHTML=base+(it.length?secoes(it):'<div class="vazio"><b>Nada encontrado</b>Tente outro nome de build, outra classe ou tire um filtro.</div>')+(jogo==='poe2'?recentesHtml():'');
@@ -459,7 +619,7 @@ function cardG(x,tipo){
   const img=x.i?`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(x.i)}" alt="" onerror="this.remove()">`:'';
   const onde=tipo==='yt'?'YouTube':'Bilibili';
   return `<article class="card"><a class="mini" href="${esc(x.u)}" target="_blank" rel="noopener" aria-label="Ver o vídeo">${img}${x.sel||''}<span class="play"><span></span></span></a>
-    <div class="corpo"><h3>${esc(x.t)}</h3>${x.o&&x.o!==x.t?`<div class="meta orig">${esc(x.o)}</div>`:''}
+    <div class="corpo"><h3 class="osso">${esc(x.t)}</h3>${x.o&&x.o!==x.t?`<div class="meta orig">${esc(x.o)}</div>`:''}
     <div class="meta"><span class="site">${onde}</span><span>${dd(x.d)}</span>${x.v?`<span>${mil(x.v)} views</span>`:''}${x.a?`<span>${esc(x.a)}</span>`:''}</div>
     <div class="acoes"><a class="btn prim" href="${esc(x.u)}" target="_blank" rel="noopener">▶ Ver no ${onde}</a></div></div></article>`;
 }
@@ -479,18 +639,18 @@ function desenharG(){
   let topo;
   if(p2){
     const r=U1.gyRes;
-    topo=`<section class="cap" id="gringos"><h2>Gringos <small>YouTube · glitchs de Path of Exile 2</small></h2><p class="desc">Vídeos de glitch de PoE2 no YouTube, em português primeiro. Clique no botão e o Geralt busca agora.</p><div class="orn"></div>
+    topo=`<section class="cap" id="gringos"><h2>Gringos <small>YouTube · glitchs de Path of Exile 2</small></h2><p class="desc">Vídeos de glitch de PoE2 no YouTube, em português primeiro. Clique no botão e o Geralt busca agora.</p><div class="fio"></div>
       <div class="gbusca">${btnH('gybtn','prim','Buscar glitchs de Path of Exile 2 no YouTube',U1.grBusy)}</div><div class="gmsg" role="status" aria-live="polite">${esc(U1.gyMsg||'Clique para buscar agora.')}</div>
       <div class="grade">${r?(r.itens.map(cardY).join('')||'<div class="vazio"><b>Nada achado</b>Nenhum glitch recente encontrado.</div>'):''}</div></section>`;
   }else{
-    topo=`<section class="cap" id="gringos"><h2>Gringos <small>YouTube · SliverOfTime e TheBugWarrior</small></h2><p class="desc">Os vídeos mais recentes de cada canal; os de glitch vêm primeiro. Clique no botão para o Geralt buscar agora.</p><div class="orn"></div>
+    topo=`<section class="cap" id="gringos"><h2>Gringos <small>YouTube · SliverOfTime e TheBugWarrior</small></h2><p class="desc">Os vídeos mais recentes de cada canal; os de glitch vêm primeiro. A lista guardada atualiza sozinha a cada 3 horas; o botão busca agora.</p><div class="fio"></div>
       <div class="gbusca">${btnH('grbtn','prim','Buscar os vídeos mais recentes dos canais',U1.grBusy)}</div><div class="gmsg" role="status" aria-live="polite">${esc(U1.grMsg||(G&&G.atualizado?'Lista guardada em '+G.atualizado+'. Clique para atualizar agora.':'Clique para buscar agora.'))}</div>`
       +(gr.length?gr.map(c=>`<div class="tierh"><a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.nome)}</a></div><div class="grade">${c.itens.map(x=>cardG(Object.assign({sel:x.g?'<span class="selo">GLITCH</span>':'<span class="selo guia">GUIA</span>'},x),'yt')).join('')}</div>`).join(''):'<div class="vazio"><b>Sem lista ainda</b>O Geralt ainda não guardou os vídeos dos canais.</div>')+'</section>';
   }
   main.innerHTML=topo
-   +`<section class="cap" id="chineses"><h2>Chineses <small>Bilibili</small></h2><p class="desc">Os chineses acham os glitchs primeiro. Clique no botão e o Geralt busca agora no Bilibili, já com o título em português, ${p2?'dos últimos 30 dias':'só da temporada (ou dos últimos 30 dias, em outros jogos)'}.</p><div class="orn"></div>
+   +`<section class="cap" id="chineses"><h2>Chineses <small>Bilibili</small></h2><p class="desc">Os chineses acham os glitchs primeiro. Clique no botão e o Geralt busca agora no Bilibili, já com o título em português, ${p2?'dos últimos 30 dias':'só da temporada (ou dos últimos 30 dias, em outros jogos)'}.</p><div class="fio"></div>
     <div class="gbusca">${p2?`<span class="trava">Path of Exile 2</span>`:`<select id="gjogo" aria-label="Jogo">${jogos.map(j=>`<option value="${esc(j.id)}"${j.id===U1.gSel?' selected':''}>${esc(j.nome)}</option>`).join('')}<option value="_outro"${U1.gSel==='_outro'?' selected':''}>Outro jogo…</option></select>`}
-    <input id="gq" placeholder="nome do jogo" maxlength="40" value="${esc(U1.gQ)}"${U1.gSel==='_outro'&&!p2?'':' hidden'}>${btnH('gbtn','prim',''+rotuloBtn(),U1.gBusy)}</div>
+    <input id="gq" placeholder="nome do jogo" maxlength="40" value="${esc(U1.gQ)}" aria-label="Nome do jogo"${U1.gSel==='_outro'&&!p2?'':' hidden'}>${btnH('gbtn','prim',''+rotuloBtn(),U1.gBusy)}</div>
     <div class="gmsg" id="gmsg" role="status" aria-live="polite">${esc(U1.gMsg||(quando+'Clique para buscar agora.'))}</div>
     <div class="grade">${(ch.itens||[]).map(x=>cardG(x,'bili')).join('')||'<div class="vazio"><b>Nada achado</b>Nenhum glitch recente encontrado.</div>'}</div></section>`;
   const sel=document.getElementById('gjogo'),qi=document.getElementById('gq');
@@ -534,7 +694,7 @@ async function buscarGY(){
 function cardY(x){
   const sel=x.antigo?'<span class="selo guia">ANTIGO</span>':x.en?'<span class="selo en">EM INGLÊS</span>':x.grupo?'<span class="selo grupo">★ DO GRUPO</span>':'';
   return `<article class="card"><a class="mini" href="${esc(x.u)}" target="_blank" rel="noopener" aria-label="Ver o vídeo"><img loading="lazy" src="${esc(x.i)}" alt="" onerror="this.remove()">${sel}${x.dur?`<span class="dur">${esc(x.dur)}</span>`:''}<span class="play"><span></span></span></a>
-    <div class="corpo"><h3>${esc(x.t)}</h3>
+    <div class="corpo"><h3 class="osso">${esc(x.t)}</h3>
     <div class="meta"><span class="site">${esc(x.c)}</span>${x.quando?`<span>${esc(x.quando)}</span>`:''}${x.views?`<span>${esc(x.views)}</span>`:''}</div>
     <div class="acoes"><a class="btn prim" href="${esc(x.u)}" target="_blank" rel="noopener">▶ Ver no YouTube</a></div></div></article>`;
 }
@@ -549,10 +709,10 @@ function desenharY(){
   filtros();
   const U1=u(),p2=jogo==='poe2',jogos=listaJogos(Y&&Y.jogos),cat=YCATS.find(c=>c[0]===U1.yCat);
   const itens=(U1.yRes?U1.yRes.itens:(yGuardado()?Y.cats[U1.yCat]:null))?.slice(0,yN)||null;
-  const msg=U1.yMsg||(U1.yRes?'':(yGuardado()?'Lista guardada em '+Y.atualizado+'. Clique em buscar para atualizar agora.':'Clique em buscar.'));
+  const msg=U1.yMsg||(U1.yRes?'':(yGuardado()?'Lista guardada em '+Y.atualizado+'. Atualiza sozinha a cada 3 horas; clique em buscar para atualizar agora.':'Clique em buscar.'));
   const busy=!!U1.yBusy,catn=cat[1];
   main.innerHTML=`<section class="cap" id="youtube"><h2>${p2?'Guias & Vídeos':'YouTube'} <small>${esc(catn)} · ${esc(yNome())}</small></h2>
-    <p class="desc">Vídeos em português primeiro (inglês só para completar, marcado). Os mais recentes vêm primeiro${p2?'':'; os velhos vêm marcados ANTIGO'}. ★ = canal que o grupo já usa.</p><div class="orn"></div>
+    <p class="desc">Vídeos em português primeiro (inglês só para completar, marcado). Os mais recentes vêm primeiro${p2?'':'; os velhos vêm marcados ANTIGO'}. ★ = canal que o grupo já usa.</p><div class="fio"></div>
     <div class="ysub">${YCATS.map(c=>chip('y',c[0],c[1],c[0]===U1.yCat)).join('')}</div>
     <div class="gbusca">${p2?'<span class="trava">Path of Exile 2</span>':`<select id="yjogo" aria-label="Jogo">${jogos.map(j=>`<option value="${esc(j.id)}"${j.id===U1.ySel?' selected':''}>${esc(j.nome)}</option>`).join('')}<option value="_outro"${U1.ySel==='_outro'?' selected':''}>Outro jogo…</option></select>`}
     <input id="yj" placeholder="nome do jogo" maxlength="40" value="${esc(U1.yJ)}"${U1.ySel==='_outro'&&!p2?'':' hidden'} aria-label="Nome do jogo">
@@ -561,7 +721,7 @@ function desenharY(){
     ${btnH('ybtn','prim',busy?'Buscando no YouTube…':'Buscar '+catn.toLowerCase()+' de '+yNome(),busy)}</div>
     <div class="gmsg" id="ymsg" role="status" aria-live="polite">${esc(msg)}</div>
     <div class="grade">${itens?(itens.map(cardY).join('')||'<div class="vazio"><b>Nada achado</b>Tente refinar de outro jeito.</div>'):''}</div>
-    ${p2?canaisHtml():''}</section>`;
+    ${p2?canaisHtml():''}</section>${p2?recentesHtml():''}`;
   main.querySelector('.ysub').onclick=ev=>{const b=ev.target.closest('[data-y]');if(!b)return;U1.yCat=b.dataset.y;setHash();U1.yRes=null;U1.yMsg='';
     if(yGuardado())desenharY();else buscarY()};
   const sel=document.getElementById('yjogo'),ji=document.getElementById('yj'),xi=document.getElementById('yx');
@@ -577,7 +737,7 @@ function desenharY(){
 function canaisHtml(){
   const c=((P&&P.extras&&P.extras.canais)||[]);if(!c.length)return '';
   const href=x=>x.handle?'https://www.youtube.com/'+(String(x.handle).startsWith('@')?x.handle:'@'+x.handle):'https://www.youtube.com/channel/'+x.channel_id;
-  return `<h2 style="margin-top:34px;font:700 22px Cinzel,serif;color:var(--au)">Canais acompanhados</h2><div class="canais">${c.map(x=>`<a href="${esc(href(x))}" target="_blank" rel="noopener">${esc(x.nome)}${x.pt?' · PT-BR':''}</a>`).join('')}</div>`;
+  return `<h2 style="margin-top:34px">Canais acompanhados</h2><div class="canais">${c.map(x=>`<a href="${esc(href(x))}" target="_blank" rel="noopener">${esc(x.nome)}${x.pt?' · PT-BR':''}</a>`).join('')}</div>`;
 }
 async function buscarY(){
   const U1=u(),J=jogo;
@@ -604,13 +764,283 @@ function desenharF(){
   const vis=fl.filter(f=>x.ft==='todos'||f.tipo===x.ft||(x.ft==='pt'&&f.pt));
   const tut=(X.tutoriais||[]).slice().sort((a,b)=>(b.pt-a.pt)||String(b.data||'').localeCompare(String(a.data||'')));
   main.innerHTML=`<section class="cap" id="filtros-loot"><h2>Filtros de loot <small>menos lixo no chão, mais item bom na tela</small></h2>
-    <p class="desc">Um filtro de loot esconde o que não presta e destaca o que importa. Estes são os editores, filtros prontos e guias que o grupo usa em Path of Exile 2.</p><div class="orn"></div>
+    <p class="desc">Um filtro de loot esconde o que não presta e destaca o que importa. Estes são os editores, filtros prontos e guias que o grupo usa em Path of Exile 2.</p><div class="fio"></div>
     <div class="ysub">${tipos.map(t=>chip('ft',t,t==='todos'?'Todos':TIPOS[t],x.ft===t)).join('')}${fl.some(f=>f.pt)?chip('ft','pt','Só PT-BR',x.ft==='pt'):''}</div>
-    <div class="grade" style="margin-top:12px">${vis.map(f=>`<article class="card"><div class="corpo" style="padding:16px 16px 16px"><div class="meta"><span class="etq">${esc(TIPOS[f.tipo]||'Filtro')}</span>${f.pt?'<span class="etq pt">PT-BR</span>':''}</div>
-      <h3 style="font:700 20px Cinzel,serif">${esc(f.nome)}</h3><p>${esc(f.desc||'')}</p><div class="acoes"><a class="btn prim" href="${esc(f.url)}" target="_blank" rel="noopener">Abrir ${esc(f.nome)} ↗</a></div></div></article>`).join('')||'<div class="vazio"><b>Nada nesse tipo</b>Escolha outro tipo acima.</div>'}</div></section>
-    <section class="cap" id="como-filtro"><h2>Como configurar o filtro de loot <small>4 passos</small></h2><div class="orn"></div>
+    <div class="grade" style="margin-top:12px">${vis.map(f=>`<article class="card"><div class="corpo" style="padding:16px 18px"><div class="meta"><span class="etq">${esc(TIPOS[f.tipo]||'Filtro')}</span>${f.pt?'<span class="etq pt">PT-BR</span>':''}</div>
+      <h3 style="font-size:20px">${esc(f.nome)}</h3><hr><p>${esc(f.desc||'')}</p><div class="acoes"><a class="btn prim" href="${esc(f.url)}" target="_blank" rel="noopener">Abrir ${esc(f.nome)} ↗</a></div></div></article>`).join('')||'<div class="vazio"><b>Nada nesse tipo</b>Escolha outro tipo acima.</div>'}</div></section>
+    <section class="cap" id="como-filtro"><h2>Como configurar o filtro de loot <small>4 passos</small></h2><div class="fio"></div>
     <ol class="passos">${PASSOS.map(p=>`<li><b>${esc(p[0])}</b>${esc(p[1])}</li>`).join('')}</ol>
-    ${tut.length?`<h3 style="font:700 20px Cinzel,serif;color:var(--au);margin:28px 0 12px">Vídeos para aprender</h3><div class="grade">${tut.map(cardV).join('')}</div>`:''}</section>`;
+    ${tut.length?`<h2 style="font-size:20px;margin:28px 0 12px">Vídeos para aprender</h2><div class="grade">${tut.map(cardV).join('')}</div>`:''}</section>`;
+}
+/* ---------- PoE2: Sua build (leitor do Path of Building, tudo no navegador, sem IA) ---------- */
+const SLOTS={'Weapon 1':'Arma','Weapon 2':'Mão esquerda','Helmet':'Elmo','Body Armour':'Armadura','Gloves':'Luvas','Boots':'Botas','Amulet':'Amuleto','Ring 1':'Anel 1','Ring 2':'Anel 2','Ring 3':'Anel 3','Belt':'Cinto'};
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+const PB={el:null,f:null};
+const $=id=>document.getElementById(id);
+async function decodificar(cod){
+  cod=cod.trim().replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/');while(cod.length%4)cod+='=';
+  const bin=Uint8Array.from(atob(cod),c=>c.charCodeAt(0));
+  return await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate'))).text();
+}
+function lerXml(xml){
+  const d=new DOMParser().parseFromString(xml,'text/xml'),b=d.querySelector('Build');if(!b)throw new Error('sem build');
+  const st={};d.querySelectorAll('Build > PlayerStat').forEach(p=>st[p.getAttribute('stat')]=+p.getAttribute('value'));
+  const principal=+(b.getAttribute('mainSocketGroup')||1),grupos=[];
+  d.querySelectorAll('Skills Skill').forEach((s,i)=>{if(s.getAttribute('enabled')==='false')return;
+    const g=[...s.querySelectorAll('Gem')].filter(x=>x.getAttribute('enabled')!=='false').map((x,k)=>{const id=(x.getAttribute('gemId')||'')+(x.getAttribute('skillId')||'');
+      return{n:x.getAttribute('nameSpec')||'?',lv:x.getAttribute('level'),s:/support/i.test(id),p:i+1===principal&&k===0}});if(g.length)grupos.push(g)});
+  const porId={};d.querySelectorAll('Items > Item').forEach(it=>{const l=it.textContent.split('\n').map(x=>x.trim()).filter(Boolean),r=l.findIndex(x=>/^Rarity:/i.test(x));
+    if(r<0)return;const rar=l[r].split(':')[1].trim().toUpperCase();porId[it.getAttribute('id')]=[rar,l[r+1]||'',(rar==='RARE'||rar==='UNIQUE')?(l[r+2]||''):'']});
+  const itens=[];d.querySelectorAll('Items Slot').forEach(s=>{const it=porId[s.getAttribute('itemId')];if(it&&!/flask|swap|socket/i.test(s.getAttribute('name')))itens.push([SLOTS[s.getAttribute('name')]||s.getAttribute('name'),...it])});
+  const tr=d.querySelector('Tree'),specs=[...d.querySelectorAll('Tree > Spec')],sp=specs[(+(tr&&tr.getAttribute('activeSpec'))||1)-1]||specs[0];
+  const nos=sp?(sp.getAttribute('nodes')||'').split(',').map(x=>+x).filter(x=>x>0):[];
+  const asc=b.getAttribute('ascendClassName');
+  return{classe:b.getAttribute('className')||'',asc:asc&&asc!=='None'?asc:'',nivel:b.getAttribute('level')||'?',st,grupos,itens,nos};
+}
+function pobHtml(){
+  return `<section class="cap" aria-label="Sua build do Path of Building">
+  <div class="colar">
+    <div class="caixa">
+      <label for="pcod">Cole a sua build</label>
+      <textarea id="pcod" spellcheck="false" placeholder="Cole aqui o código do Path of Building ou o link do pobb.in (https://pobb.in/...)"></textarea>
+      <div class="acoes"><button type="button" class="btn prim" id="pler">Ler minha build</button><span class="msg" id="pmsg" role="status" aria-live="polite"></span></div>
+    </div>
+    <div class="como"><h3>Como pegar o código</h3><ol>
+      <li>Abra a sua build no <b>Path of Building</b> (versão PoE 2).</li>
+      <li>Clique em <b>Import/Export Build</b>.</li>
+      <li>Clique em <b>Generate</b> e depois em <b>Copy</b>.</li>
+      <li>Cole aqui. O link do <b>pobb.in</b> também serve quando o PC do Geralt está ligado.</li></ol></div>
+  </div>
+  <div class="ficha" id="ficha" hidden>
+    <article class="card heroi"><div class="selo-h" id="f-selo">?</div><h3 id="f-asc"></h3><div class="tipo" id="f-classe"></div><span class="nivel" id="f-nivel"></span>
+      <div class="atributos" id="f-attr"></div><div class="dps"><small>Dano por segundo da habilidade principal</small><strong id="f-dps">—</strong></div></article>
+    <div class="blocos">
+      <article class="card"><h3>Habilidades e gemas</h3><hr><div id="f-gemas"></div></article>
+      <article class="card"><h3>Equipamento</h3><hr><div class="itens" id="f-itens"></div></article>
+      <article class="card"><h3>Comparar com a liga</h3><hr><div id="f-meta"></div><p class="tipo" style="margin:8px 0 0" id="f-meta-pe"></p></article>
+      <article class="card"><h3>O que olhar na sua build</h3><hr><ul class="dicas" id="f-dicas"></ul>
+        <div class="rodape-ficha"><button type="button" class="btn" id="f-parecidas">Ver builds parecidas</button><button type="button" class="btn ghost" id="f-limpar">Ler outra build</button></div></article>
+    </div>
+  </div>
+  </section>
+  <section class="cap" id="arvore-sec"><h2>Árvore de passivas <small id="arv-sub">arraste para mover · roda do mouse ou pinça para zoom · passe o mouse num ponto</small></h2><div class="fio"></div>
+  <div class="arvore" id="arvore">
+    <div class="arv-carrega" id="arv-carrega">Abrindo a árvore…</div>
+    <canvas id="arv-cv" tabindex="0" aria-label="Árvore de passivas do Path of Exile 2. Setas movem, mais e menos dão zoom."></canvas>
+    <div class="arv-ctl"><button type="button" class="btn" data-arv="mais" aria-label="Aproximar">＋</button><button type="button" class="btn" data-arv="menos" aria-label="Afastar">－</button>
+      <button type="button" class="btn" data-arv="tudo">Ver tudo</button><button type="button" class="btn" data-arv="minha" hidden>Minha árvore</button><button type="button" class="btn" data-arv="asc" hidden>Ascendência</button>
+      <input type="search" id="arv-q" placeholder="Procurar ponto (ex.: mana, crit)" aria-label="Procurar ponto na árvore"></div>
+    <div class="arv-info" id="arv-info"></div>
+    <div class="arv-dica" id="arv-dica" hidden></div>
+  </div>
+  <p class="arv-resumo" id="arv-resumo"></p>
+  <p class="tipo" style="margin:6px 0 0">Dados da árvore do Path of Building Community (PoE 2), código aberto (MIT). Tudo roda no seu navegador.</p>
+  </section>`;
+}
+function desenharP(){
+  filtros();
+  if(!PB.el){PB.el=document.createElement('div');PB.el.innerHTML=pobHtml();ligarPob(PB.el)}
+  main.replaceChildren(PB.el);
+  carregarArvore();
+  requestAnimationFrame(()=>{AV.ajusta=AV.ajusta||!AV.vistaFeita;pedir()});
+}
+function pobMsg(t,tipo){const m=$('pmsg');m.className='msg '+(tipo||'');m.textContent=t}
+function ligarPob(el){
+  el.querySelector('#pler').addEventListener('click',lerPob);
+  el.querySelector('#pcod').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey))lerPob()});
+  el.querySelector('#f-limpar').addEventListener('click',()=>{$('ficha').hidden=true;$('pcod').value='';PB.f=null;AV.pegos=new Set();AV.asc='';AV.cls='';botoesArv();resumoArv();pedir();$('pcod').focus()});
+  el.querySelector('#f-parecidas').addEventListener('click',()=>{const f=PB.f,x=E.poe2;if(!f)return;
+    const it=(P&&P.itens)||[];x.view='builds';x.site='todos';x.cls=it.some(i=>i.c===f.classe)?f.classe:'todas';x.asc=(x.cls!=='todas'&&it.some(i=>i.asc===f.asc))?f.asc:'todas';
+    setHash();desenhar();scrollTo({top:0})});
+  ligarArvore(el);
+}
+async function lerPob(){
+  let t=$('pcod').value.trim();
+  if(!t){pobMsg('Cole o código do Path of Building primeiro.','erro');return}
+  if(/pastebin\.com/i.test(t)){pobMsg('Link do pastebin não abre aqui. Abra o link, copie o código inteiro e cole nesta caixa.','erro');return}
+  const lk=/(?:https?:\/\/)?(?:www\.)?pobb\.in\/([A-Za-z0-9_-]{4,40})/i.exec(t);
+  if(lk){
+    pobMsg('Abrindo o link do pobb.in pelo PC do Geralt…');
+    try{const r=await fetch(`${API}/builds/pob?u=${enc('https://pobb.in/'+lk[1])}`,{cache:'no-store'});let j={};try{j=await r.json()}catch(_){}
+      if(r.status===429){pobMsg('Calma: muitas buscas seguidas. Tente de novo em um minuto.','aviso');return}
+      if(r.status===503||(!r.ok&&r.status>=500&&!j.erro))throw new Error('off');
+      if(!j.ok){pobMsg('Esse link não abriu ('+(j.erro||'erro')+'). Copie o código no pobb.in e cole aqui.','erro');return}
+      t=j.codigo;
+    }catch(err){pobMsg(`O link do pobb.in só abre com o PC do Geralt ligado. Por enquanto, cole o código: abra https://pobb.in/${lk[1]}/raw, copie tudo e cole aqui.`,'erro');return}
+  }
+  if(!('DecompressionStream' in window)){pobMsg('Seu navegador é antigo demais para ler o código. Atualize o Chrome, Edge, Firefox ou Safari.','erro');return}
+  try{pobMsg('Lendo…');const f=lerXml(await decodificar(t));mostrarFicha(f);pobMsg('Build lida. A árvore abaixo já mostra os seus pontos.','ok')}
+  catch(err){pobMsg('Esse código não abriu. Copie de novo pelo botão Copy do Path of Building.','erro')}
+}
+function mostrarFicha(f){
+  PB.f=f;const st=f.st,nc=CLS_P[f.classe]||f.classe||'?';
+  $('f-asc').textContent=f.asc||nc;$('f-classe').textContent=nc;$('f-nivel').textContent='Nível '+f.nivel;$('f-selo').textContent=(f.asc||f.classe||'?')[0];
+  const res=(k,c,n)=>st[k]!=null?`<div class="${c}${st[k]<75?' baixo':''}"><span>${n}</span><b>${esc(st[k])}%</b></div>`:'';
+  $('f-attr').innerHTML=[['Life','Vida'],['EnergyShield','Escudo'],['Mana','Mana'],['Spirit','Espírito']].filter(([k])=>st[k]).map(([k,n])=>`<div><span>${n}</span><b>${fmt(st[k])}</b></div>`).join('')
+    +res('FireResist','fogo','Fogo')+res('ColdResist','gelo','Gelo')+res('LightningResist','raio','Raio')+(st.ChaosResist!=null?`<div class="caos"><span>Caos</span><b>${esc(st.ChaosResist)}%</b></div>`:'');
+  const dps=st.CombinedDPS||st.TotalDPS||st.FullDPS;$('f-dps').textContent=dps?fmt(dps):'—';
+  $('f-gemas').innerHTML=f.grupos.map(g=>`<div class="grupo-gema">${g.map(x=>`<span class="gem ${x.s?'sup':'ativa'}${x.p?' principal':''}">${esc(x.n)}${x.lv?`<span class="lv">${esc(x.lv)}</span>`:''}</span>`).join('')}</div>`).join('')||'<p class="tipo">Nenhuma gema encontrada.</p>';
+  $('f-itens').innerHTML=f.itens.map(([slot,r,n,base])=>`<div><small>${esc(slot)}</small><span class="r-${esc(r)}">${esc(n)}</span>${base?`<small>${esc(base)}</small>`:''}</div>`).join('')||'<p class="tipo">Nenhum item equipado.</p>';
+  const m=((P&&P.meta)||[]).map(x=>[x.asc,pctN(x.pct),x.c]);
+  if(m.length){
+    const lista=m.slice(0,7),achou=m.find(x=>x[0]===f.asc);if(f.asc&&!lista.some(x=>x[0]===f.asc))lista.push(achou||[f.asc,0,f.classe]);
+    const max=Math.max(...lista.map(x=>x[1]),1);
+    $('f-meta').innerHTML=lista.map(([n,p,c])=>`<div class="meta-barra${n===f.asc?' sua':''}"><span>${esc(n===f.asc?'▸ '+n+' (a sua)':n)}<small>${esc(CLS_P[c]||c||'')}</small></span><span class="trilho" aria-hidden="true"><i style="width:${(p/max*100).toFixed(1)}%"></i></span><span class="pct">${p?esc(pctTxt(p)):'—'}</span></div>`).join('');
+    $('f-meta-pe').textContent=`Ascendências mais jogadas${P.liga?' na liga '+P.liga:''}, do poe.ninja${P.atualizado?' (atualizado em '+P.atualizado+')':''}.`+(f.asc&&!achou?' A sua não aparece na lista do poe.ninja agora.':'');
+  }else{$('f-meta').innerHTML='<p class="tipo">A lista das ascendências mais jogadas ainda não carregou.</p>';$('f-meta-pe').textContent=''}
+  const d=[];[['FireResist','fogo'],['ColdResist','gelo'],['LightningResist','raio']].forEach(([k,n])=>{if(st[k]!=null&&st[k]<75)d.push(`Resistência a ${n} em ${st[k]}%. No fim do jogo o ideal é 75%.`)});
+  if(st.ChaosResist<0)d.push(`Resistência a caos negativa (${st.ChaosResist}%). Dá para subir com anel ou amuleto.`);
+  if(st.Life!=null&&(st.Life||0)+(st.EnergyShield||0)<4000)d.push('Pouca vida e pouco escudo somados. Os chefes do fim do jogo matam com um golpe.');
+  const pos=m.findIndex(x=>x[0]===f.asc);if(pos>=0)d.push(`A ${f.asc} é a ${pos+1}ª mais jogada da liga: tem bastante guia e vídeo para comparar.`);
+  if(!f.nos.length)d.push('Esse código não trouxe os pontos da árvore de passivas.');
+  if(!d.length)d.push('Nada fora do lugar nas resistências e na defesa.');
+  $('f-dicas').innerHTML=d.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('ficha').hidden=false;
+  AV.cls=f.classe;AV.asc=f.asc;AV.pegos=new Set(f.nos);AV.minha=true;botoesArv();
+  if(AV.d){marcarInicios();resumoArv();verMinha()}
+  $('ficha').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+/* ---------- árvore de passivas (canvas; dados do PathOfBuilding-PoE2, MIT) ---------- */
+const AV={d:null,idx:null,carregando:false,erro:false,s:0.03,ox:0,oy:0,pegos:new Set(),asc:'',cls:'',img:null,imgOk:false,hover:null,achados:null,raf:0,vistaFeita:false,ajusta:false,lim:null};
+const RAIO={n:26,N:40,K:58,J:36,S:72,s:42,M:30};
+const URL_ARV=()=>'img/arvore_poe2.json';
+async function carregarArvore(){
+  if(AV.d||AV.carregando)return;AV.carregando=true;
+  try{
+    const r=await fetch(URL_ARV());if(!r.ok)throw new Error('http');const d=await r.json();
+    AV.idx=new Map();d.nos.forEach(n=>AV.idx.set(n[0],n));
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;d.nos.forEach(n=>{x0=Math.min(x0,n[1]);y0=Math.min(y0,n[2]);x1=Math.max(x1,n[1]);y1=Math.max(y1,n[2])});
+    AV.lim=[x0,y0,x1,y1];AV.d=d;
+    if(d.icones&&d.icones.arquivo){const im=new Image();im.onload=()=>{AV.imgOk=true;pedir()};im.src='img/'+d.icones.arquivo;AV.img=im}
+    $('arv-carrega').hidden=true;marcarInicios();botoesArv();resumoArv();
+    if(AV.minha&&AV.pegos.size)verMinha();else verTudo();
+  }catch(err){AV.erro=true;const c=$('arv-carrega');if(c)c.textContent='A árvore não abriu agora. Recarregue a página para tentar de novo.'}
+  AV.carregando=false;
+}
+function marcarInicios(){            /* o PoB nem sempre grava o ponto de início no nodes="": acende o da classe e o da ascendência */
+  if(!AV.d||!PB.f)return;const c=AV.d.classes[AV.cls],a=AV.d.ascendencias[AV.asc];
+  if(c&&AV.pegos.size)AV.pegos.add(c);if(a&&a.inicio)AV.pegos.add(a.inicio);
+}
+function botoesArv(){
+  const el=PB.el;if(!el)return;
+  el.querySelector('[data-arv=minha]').hidden=!AV.pegos.size;
+  el.querySelector('[data-arv=asc]').hidden=!(AV.asc&&AV.d&&AV.d.ascendencias[AV.asc]);
+}
+function resumoArv(){
+  const inf=$('arv-info'),rs=$('arv-resumo');if(!inf||!AV.d)return;
+  const pg=[...AV.pegos].map(i=>AV.idx.get(i)).filter(Boolean);
+  if(!pg.length){inf.innerHTML='Sem build: a árvore inteira, apagada, para explorar.';rs.textContent='';return}
+  const pri=pg.filter(n=>!n[6]&&!'Ss'.includes(n[3])),as=pg.filter(n=>n[6]&&n[3]!=='s'),kk=pg.filter(n=>n[3]==='K'),nn=pri.filter(n=>n[3]==='N');
+  inf.innerHTML=`<b>${pri.length}</b> pontos pegos${as.length?` · <b>${as.length}</b> da ascendência`:''}${kk.length?` · <b>${kk.length}</b> keystone${kk.length>1?'s':''}`:''}`;
+  rs.innerHTML=(kk.length?`<b>Keystones:</b> ${kk.map(n=>esc(n[4])).join(', ')}. `:'')+(nn.length?`<b>Notáveis:</b> ${nn.map(n=>esc(n[4])).join(', ')}.`:'');
+}
+function tamCanvas(){
+  const c=$('arv-cv');if(!c)return null;const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return null;
+  const dpr=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+  return {c,W,H,dpr};
+}
+function enquadrar(x0,y0,x1,y1,folga){
+  const t=tamCanvas();if(!t)return false;const w=Math.max(x1-x0,400),h=Math.max(y1-y0,400);
+  AV.s=Math.min(t.W/(w*(folga||1.08)),t.H/(h*(folga||1.08)));AV.s=Math.max(AV.s,0.004);
+  AV.ox=t.W/2-(x0+x1)/2*AV.s;AV.oy=t.H/2-(y0+y1)/2*AV.s;AV.vistaFeita=true;pedir();return true;
+}
+function verTudo(){if(AV.lim&&!enquadrar(...AV.lim,1.04))AV.ajusta=true}
+function verMinha(){
+  const pg=[...AV.pegos].map(i=>AV.idx.get(i)).filter(n=>n&&!n[6]);if(!pg.length)return verTudo();
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;pg.forEach(n=>{x0=Math.min(x0,n[1]);y0=Math.min(y0,n[2]);x1=Math.max(x1,n[1]);y1=Math.max(y1,n[2])});
+  if(!enquadrar(x0,y0,x1,y1,1.3))AV.ajusta=true;
+}
+function verAsc(){const a=AV.d&&AV.d.ascendencias[AV.asc];if(a)enquadrar(a.x-1500,a.y-1500,a.x+1500,a.y+1500,1.1)}
+function zoom(f,px,py){
+  const t=tamCanvas();if(!t)return;px=px??t.W/2;py=py??t.H/2;
+  const min=AV.lim?Math.min(t.W/(AV.lim[2]-AV.lim[0]),t.H/(AV.lim[3]-AV.lim[1]))*0.6:0.004,ns=Math.min(1.6,Math.max(min,AV.s*f));
+  AV.ox=px-(px-AV.ox)*(ns/AV.s);AV.oy=py-(py-AV.oy)*(ns/AV.s);AV.s=ns;pedir();
+}
+function pedir(){if(!AV.raf)AV.raf=requestAnimationFrame(()=>{AV.raf=0;pintarArvore()})}
+function pintarArvore(){
+  if(!AV.d||!PB.el||!PB.el.isConnected)return;
+  if(AV.ajusta){AV.ajusta=false;if(AV.minha&&AV.pegos.size)verMinha();else verTudo();if(AV.ajusta)return}
+  const t=tamCanvas();if(!t)return;const {c,W,H,dpr}=t,x=c.getContext('2d'),d=AV.d,s=AV.s;
+  x.setTransform(dpr,0,0,dpr,0,0);
+  const g=x.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.75);g.addColorStop(0,'#120c09');g.addColorStop(1,'#040302');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.setTransform(dpr*s,0,0,dpr*s,dpr*AV.ox,dpr*AV.oy);
+  const m=80/s,vx0=-AV.ox/s-m,vy0=-AV.oy/s-m,vx1=(W-AV.ox)/s+m,vy1=(H-AV.oy)/s+m;
+  const dentro=n=>n[1]>vx0&&n[1]<vx1&&n[2]>vy0&&n[2]<vy1;
+  const pg=AV.pegos,temB=pg.size>0,outraAsc=n=>n[6]&&temB&&n[6]!==AV.asc;
+  const ap=new Path2D(),acs=new Path2D(),lit=new Path2D();
+  for(const l of d.ligacoes){
+    const a=AV.idx.get(l[0]),b=AV.idx.get(l[1]);if(!a||!b)continue;
+    if(!dentro(a)&&!dentro(b))continue;
+    const aceso=pg.has(a[0])&&pg.has(b[0]),p=aceso?lit:(outraAsc(a)?acs:ap);
+    if(l.length===5){const[, ,cx,cy,r]=l;let a1=Math.atan2(a[2]-cy,a[1]-cx),a2=Math.atan2(b[2]-cy,b[1]-cx),df=a2-a1;
+      while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;p.moveTo(a[1],a[2]);p.arc(cx,cy,r,a1,a1+df,df<0)}
+    else{p.moveTo(a[1],a[2]);p.lineTo(b[1],b[2])}
+  }
+  x.lineCap='round';
+  x.strokeStyle='#3b2e24';x.lineWidth=Math.max(7,1.1/s);x.stroke(ap);
+  x.strokeStyle='#241b15';x.stroke(acs);
+  if(temB){x.strokeStyle='rgba(240,190,90,.28)';x.lineWidth=Math.max(26,5/s);x.stroke(lit);x.strokeStyle='#e8c070';x.lineWidth=Math.max(11,2.2/s);x.stroke(lit)}
+  const ic=AV.imgOk&&d.icones&&d.icones.q,det=s*RAIO.n>=7;
+  const qa=(AV.achados&&AV.achados.size)?AV.achados:null,dimF=new Path2D(),dimO=new Path2D(),litF=new Path2D(),achF=new Path2D();
+  for(const n of d.nos){
+    if(!dentro(n))continue;
+    const r=RAIO[n[3]]||26,on=pg.has(n[0]),outra=outraAsc(n);
+    if(!det){const p=on?litF:(outra?dimO:dimF);p.moveTo(n[1]+r,n[2]);p.arc(n[1],n[2],r*1.25,0,Math.PI*2);if(qa&&qa.has(n[0])){achF.moveTo(n[1]+r*3,n[2]);achF.arc(n[1],n[2],r*3,0,Math.PI*2)}continue}
+    x.beginPath();x.arc(n[1],n[2],r,0,Math.PI*2);x.fillStyle='#0d0907';x.fill();
+    const k=ic&&n[7]>=0?ic[n[7]]:null;
+    if(k){x.save();x.beginPath();x.arc(n[1],n[2],r*.86,0,Math.PI*2);x.clip();x.drawImage(AV.img,k[0],k[1],k[2],k[3],n[1]-r*.92,n[2]-r*.92,r*1.84,r*1.84);x.restore()}
+    if(!on){x.beginPath();x.arc(n[1],n[2],r*.88,0,Math.PI*2);x.fillStyle=outra?'rgba(5,3,2,.82)':'rgba(8,5,4,.6)';x.fill()}
+    x.beginPath();x.arc(n[1],n[2],r,0,Math.PI*2);
+    const cor=on?(n[3]==='K'?'#ff9a4a':n[3]==='J'?'#9fd0ff':'#f0d08a'):(n[3]==='K'?'#6a4a2c':n[3]==='N'?'#6b5638':n[3]==='J'?'#3b5168':n[3]==='S'||n[3]==='s'?'#7a3a22':'#4a3c30');
+    x.strokeStyle=cor;x.lineWidth=(n[3]==='N'||n[3]==='K'||n[3]==='S'?Math.max(6,1.6/s):Math.max(4,1.2/s))*(on?1.3:1);x.stroke();
+    if(n[3]==='K'||n[3]==='S'){x.beginPath();x.arc(n[1],n[2],r*1.18,0,Math.PI*2);x.lineWidth=Math.max(3,1/s);x.strokeStyle=on?'rgba(255,154,74,.7)':'rgba(106,74,44,.6)';x.stroke()}
+    if(qa&&qa.has(n[0])){x.beginPath();x.arc(n[1],n[2],r*1.45,0,Math.PI*2);x.strokeStyle='#8fd3ff';x.lineWidth=Math.max(5,2/s);x.stroke()}
+    if(AV.hover===n){x.beginPath();x.arc(n[1],n[2],r*1.3,0,Math.PI*2);x.strokeStyle='#fff0d6';x.lineWidth=Math.max(4,1.5/s);x.stroke()}
+  }
+  if(!det){x.fillStyle='#4a3c30';x.fill(dimF);x.fillStyle='#21180f';x.fill(dimO);if(temB){x.fillStyle='#f0d08a';x.fill(litF)}if(qa){x.strokeStyle='#8fd3ff';x.lineWidth=Math.max(6,2/s);x.stroke(achF)}
+    if(AV.hover){const n=AV.hover,r=(RAIO[n[3]]||26)*1.6;x.beginPath();x.arc(n[1],n[2],r,0,Math.PI*2);x.strokeStyle='#fff0d6';x.lineWidth=2/s;x.stroke()}}
+}
+function noEm(px,py){
+  if(!AV.d)return null;const wx=(px-AV.ox)/AV.s,wy=(py-AV.oy)/AV.s,tol=Math.max(10/AV.s,0);let melhor=null,md=1e18;
+  for(const n of AV.d.nos){const r=Math.max(RAIO[n[3]]||26,tol),dx=n[1]-wx,dy=n[2]-wy,dd2=dx*dx+dy*dy;if(dd2<r*r&&dd2<md){md=dd2;melhor=n}}
+  return melhor;
+}
+const TIPO_NO={n:'Ponto comum',N:'Notável',K:'Keystone',J:'Encaixe de joia',S:'Início da classe',s:'Início da ascendência',M:'Maestria'};
+function dica(n,px,py){
+  const el=$('arv-dica'),box=$('arvore');if(!n){el.hidden=true;return}
+  el.innerHTML=`<b class="${n[3]}">${esc(n[4]||'?')}</b><small>${esc(TIPO_NO[n[3]]||'Ponto')}${n[6]?' · '+esc(n[6]):''}</small>${(n[5]||[]).length?`<ul>${n[5].map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${AV.pegos.has(n[0])?'<div class="peguei">✔ Pego nesta build</div>':''}`;
+  el.hidden=false;const W=box.clientWidth,H=box.clientHeight,w=el.offsetWidth,h=el.offsetHeight;
+  el.style.left=Math.max(6,Math.min(W-w-6,px+16))+'px';el.style.top=Math.max(6,Math.min(H-h-6,py+16>H-h-6?py-h-12:py+16))+'px';
+}
+function ligarArvore(el){
+  const c=el.querySelector('#arv-cv'),ptr=new Map();let arr=null,pin=null,moveu=false;
+  const pos=ev=>{const r=c.getBoundingClientRect();return[ev.clientX-r.left,ev.clientY-r.top]};
+  c.addEventListener('wheel',ev=>{ev.preventDefault();const[px,py]=pos(ev);zoom(Math.exp(-ev.deltaY*(ev.deltaMode===1?0.05:0.0016)),px,py)},{passive:false});
+  c.addEventListener('pointerdown',ev=>{c.setPointerCapture(ev.pointerId);ptr.set(ev.pointerId,pos(ev));moveu=false;
+    if(ptr.size===1){arr={p:pos(ev),ox:AV.ox,oy:AV.oy};c.classList.add('arrasta')}
+    else if(ptr.size===2){const[a,b]=[...ptr.values()];pin={d:Math.hypot(a[0]-b[0],a[1]-b[1]),s:AV.s};arr=null}});
+  c.addEventListener('pointermove',ev=>{const p=pos(ev);
+    if(ptr.has(ev.pointerId))ptr.set(ev.pointerId,p);
+    if(pin&&ptr.size===2){const[a,b]=[...ptr.values()],dist=Math.hypot(a[0]-b[0],a[1]-b[1]);zoom(pin.s*dist/pin.d/AV.s,(a[0]+b[0])/2,(a[1]+b[1])/2);moveu=true;return}
+    if(arr){const dx=p[0]-arr.p[0],dy=p[1]-arr.p[1];if(Math.abs(dx)+Math.abs(dy)>4)moveu=true;if(moveu){AV.ox=arr.ox+dx;AV.oy=arr.oy+dy;dica(null);pedir()}return}
+    if(ev.pointerType==='mouse'){const n=noEm(...p);if(n!==AV.hover){AV.hover=n;pedir()}dica(n,...p);c.style.cursor=n?'pointer':''}});
+  const fim=ev=>{const p=pos(ev);ptr.delete(ev.pointerId);if(ptr.size<2)pin=null;
+    if(arr&&!moveu&&ev.type==='pointerup'){const n=noEm(...p);AV.hover=n;dica(n,...p);pedir()}
+    if(!ptr.size){arr=null;c.classList.remove('arrasta')}else if(ptr.size===1){const[q1]=[...ptr.values()];arr={p:q1,ox:AV.ox,oy:AV.oy}}};
+  c.addEventListener('pointerup',fim);c.addEventListener('pointercancel',fim);
+  c.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse'&&!ptr.size){AV.hover=null;dica(null);pedir()}});
+  c.addEventListener('keydown',ev=>{const k=ev.key,p=60;
+    if(k==='ArrowLeft')AV.ox+=p;else if(k==='ArrowRight')AV.ox-=p;else if(k==='ArrowUp')AV.oy+=p;else if(k==='ArrowDown')AV.oy-=p;
+    else if(k==='+'||k==='=')return zoom(1.25);else if(k==='-'||k==='_')return zoom(0.8);else if(k==='0')return verTudo();else return;
+    ev.preventDefault();pedir()});
+  el.querySelector('.arv-ctl').addEventListener('click',ev=>{const b=ev.target.closest('[data-arv]');if(!b)return;const a=b.dataset.arv;
+    if(a==='mais')zoom(1.4);else if(a==='menos')zoom(1/1.4);else if(a==='tudo')verTudo();else if(a==='minha')verMinha();else if(a==='asc')verAsc()});
+  let tq;el.querySelector('#arv-q').addEventListener('input',ev=>{clearTimeout(tq);tq=setTimeout(()=>{
+    const k=sem(ev.target.value.trim());AV.achados=null;
+    if(k.length>=2&&AV.d){AV.achados=new Set(AV.d.nos.filter(n=>sem(n[4]+' '+(n[5]||[]).join(' ')).includes(k)).map(n=>n[0]))}
+    const inf=$('arv-info');if(AV.achados)inf.innerHTML=`<b>${AV.achados.size}</b> ponto${AV.achados.size===1?'':'s'} com “${esc(ev.target.value.trim())}” (anel azul)`;else resumoArv();
+    pedir()},200)});
+  if('ResizeObserver' in window)new ResizeObserver(()=>pedir()).observe(el.querySelector('#arvore'));
 }
 /* ---------- roteador ---------- */
 function desenhar(){
@@ -620,48 +1050,54 @@ function desenhar(){
   if(v==='youtube')return desenharY();
   if(v==='glitchs')return desenharG();
   if(v==='filtros')return desenharF();
+  if(v==='pob'&&jogo==='poe2')return desenharP();
   desenharB();
 }
 /* ---------- eventos ---------- */
-document.querySelectorAll('.jogos').forEach(g=>{
-  g.addEventListener('click',ev=>{const b=ev.target.closest('[data-j]');if(b)ir(b.dataset.j)});
-  g.addEventListener('keydown',ev=>{if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight')return;const bs=[...g.querySelectorAll('button')],i=bs.indexOf(document.activeElement);
-    if(i<0)return;ev.preventDefault();const n=bs[(i+(ev.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();ir(n.dataset.j)});
-});
-function aba(ev){const b=ev.target.closest('.chip');if(!b)return;const x=e(),d=b.dataset;
-  if(d.v){x.view=d.v;setHash();if(d.v==='filtros'||d.v==='builds')scrollTo({top:Math.min(scrollY,document.querySelector('.barra').offsetTop)})}
+document.querySelector('.jogo').addEventListener('click',ev=>{const b=ev.target.closest('[data-j]');if(b)ir(b.dataset.j)});
+document.querySelector('.jogo').addEventListener('keydown',ev=>{if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight')return;const bs=[...ev.currentTarget.querySelectorAll('button')],i=bs.indexOf(document.activeElement);
+  if(i<0)return;ev.preventDefault();const n=bs[(i+(ev.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();ir(n.dataset.j)});
+const ALVO='[data-v],[data-s],[data-c],[data-a],[data-t],[data-k],[data-ft],[data-vid]';
+function aba(ev){const b=ev.target.closest(ALVO);if(!b)return;const x=e(),d=b.dataset;
+  if(d.v){x.view=d.v;setHash();const t=document.getElementById('fview');if(scrollY>t.offsetTop)scrollTo({top:t.offsetTop-8})}
   if(d.s!==undefined){x.site=d.s;setHash()}
   if(d.c!==undefined){x.cls=d.c;if(jogo==='poe2')x.asc='todas'}
   if(d.a!==undefined)x.asc=d.a;
   if(d.k!==undefined)x.cat=(x.cat===d.k?'':d.k);
   if(d.t!==undefined)x.so=(x.so===d.t?'':d.t);
+  if(d.vid!==undefined)x.vid=!x.vid;
   if(d.ft!==undefined)x.ft=d.ft;
-  desenhar()}
-document.getElementById('barra').addEventListener('click',aba);
-document.getElementById('extra').addEventListener('click',aba);
+  const foco=b.matches('.placa,.chave')?b.getAttribute('data-'+Object.keys(d)[0].replace(/[A-Z]/g,m=>'-'+m.toLowerCase())):null,ch=foco!=null?Object.keys(d)[0]:null;
+  desenhar();
+  if(ch){const n=lado.querySelector(`[data-${ch}="${CSS.escape(foco)}"]`);if(n)n.focus({preventScroll:true})}
+  else if(d.v){const n=document.querySelector(`#fview [data-v="${d.v}"]`);if(n)n.focus({preventScroll:true})}
+}
+document.getElementById('fview').addEventListener('click',aba);
+document.getElementById('fview').addEventListener('keydown',ev=>{if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight')return;const bs=[...ev.currentTarget.querySelectorAll('.aba')],i=bs.indexOf(document.activeElement);
+  if(i<0)return;ev.preventDefault();bs[(i+(ev.key==='ArrowRight'?1:bs.length-1))%bs.length].click()});
+lado.addEventListener('click',aba);
+lado.addEventListener('toggle',ev=>{const d=ev.target;if(d.dataset&&d.dataset.sec)ABERTO[d.dataset.sec]=d.open},true);
 main.addEventListener('click',ev=>{
   const f=ev.target.closest('[data-forca]');if(f){forcar(f.dataset.forca);return}
   if(ev.target.closest('#vrbtn')){const r=document.getElementById('recentes');if(r)r.scrollIntoView({behavior:'smooth',block:'start'});if(!VR.res&&!vrGuardados().length)buscarVR();return}
   if(ev.target.closest('#vrbtn2')){buscarVR();return}
-  const m=ev.target.closest('[data-meta]');if(m){const [c,a]=m.dataset.meta.split('|'),x=e();if(x.asc===a&&x.cls===c){x.cls='todas';x.asc='todas'}else{x.cls=c;x.asc=a}desenhar();return}
+  const m=ev.target.closest('button[data-meta]');if(m){const [c,a]=m.dataset.meta.split('|'),x=e();if(x.asc===a&&x.cls===c){x.cls='todas';x.asc='todas'}else{x.cls=c;x.asc=a}desenhar();return}
   const c=ev.target.closest('.chip');if(c&&c.dataset.ft!==undefined){aba(ev)}
 });
 let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(desenhar,120)});
 addEventListener('hashchange',()=>{lerHash();desenhar()});
 addEventListener('popstate',()=>{lerHash();desenhar()});
-{const bar=document.getElementById('barra');
-  if('IntersectionObserver' in window)new IntersectionObserver(l=>bar.classList.toggle('rolou',!l[0].isIntersecting&&l[0].boundingClientRect.top<0)).observe(document.querySelector('.capa'));
-  else bar.classList.add('rolou')}
 /* ---------- carga ---------- */
 lerHash();
-{const us=new URLSearchParams(location.search);if(us.get('q'))q.value=us.get('q');if(us.get('c')&&CLS_D4[us.get('c')])E.d4.cls=us.get('c');if(['S','A','B'].includes(us.get('t')))E.d4.so=us.get('t')}
+{const us=new URLSearchParams(location.search);if(us.get('q'))q.value=us.get('q');if(us.get('c')&&CLS_D4[us.get('c')])E.d4.cls=us.get('c');if(['S','A','B'].includes(us.get('t')))E.d4.so=us.get('t');if(us.get('t')==='v')E.d4.vid=true}
 cabecalho();
+if(jogo==='poe2'&&E.poe2.view==='pob')desenhar();
 fetch('dados.json').then(r=>r.json()).then(j=>{
   D=j.itens||[];DJ=j;lerHash();desenhar();
   fetch('glitches.json').then(r=>r.ok?r.json():null).then(g=>{if(g){G=g;if(jogo==='d4'&&e().view==='glitchs')desenhar()}}).catch(()=>{});
-  fetch('youtube.json').then(r=>r.ok?r.json():null).then(y=>{if(y){Y=y;if(Y.ativo===false&&jogo==='d4'&&e().view==='youtube')e().view='builds';desenhar()}}).catch(()=>{});
+  fetch('youtube.json').then(r=>r.ok?r.json():null).then(y=>{if(y){Y=y;if(Y.ativo===false&&jogo==='d4'&&e().view==='youtube')e().view='builds';if(e().view!=='pob')desenhar();else filtros()}}).catch(()=>{});
 }).catch(()=>{main.innerHTML='<div class="vazio"><b>O grimório não abriu</b>Tente de novo em instantes.</div>'});
-fetch('poe2.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.itens&&j.itens.length){P=j;lerHash();desenhar()}}).catch(()=>{});
+fetch('poe2.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.itens&&j.itens.length){P=j;lerHash();if(jogo==='poe2'&&e().view==='pob'){cabecalho();filtros()}else desenhar()}}).catch(()=>{});
 }
 </script>
 </body></html>
