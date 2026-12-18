@@ -206,6 +206,7 @@ html[data-jogo=poe2] .mini.vazia{background:radial-gradient(circle at 50% 40%,#3
 .meta-barra[aria-pressed=true],.meta-barra.sua{color:#fff0d6;font-weight:700;border-color:var(--bronze);background:rgba(224,102,42,.08)}
 .meta-barra[aria-pressed=true] .trilho,.meta-barra.sua .trilho{border-color:var(--ouro)}
 div.meta-barra{cursor:default}
+div.meta-barra:not(.sua):hover{border-color:transparent;background:none;color:#cdbba6}
 .passos{counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 0;padding:0;list-style:none}
 .passos li{counter-increment:p;position:relative;padding:16px 14px 14px 60px;border:1px solid #3a2821;background:linear-gradient(180deg,#1a1110,#110b0a);font-size:15px;color:#d8c6b1}
 .passos li::before{content:counter(p);position:absolute;left:14px;top:14px;width:32px;height:32px;display:grid;place-items:center;font:900 16px Cinzel,serif;color:#1a0f08;background:radial-gradient(circle at 40% 30%,#fff1b8,#e0a93a 55%,#8a5a12);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
@@ -238,7 +239,7 @@ footer b{color:var(--ouro);font-family:Cinzel,serif}
 .heroi .selo-h{width:96px;height:96px;margin:2px auto 12px;display:grid;place-items:center;font:900 36px Cinzel,serif;color:#fff0d6;
   background:radial-gradient(circle at 40% 30%,#e0662a,#8e1b12 60%,#3a0a06);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .heroi h3{font:900 24px/1.15 Cinzel,serif!important;color:var(--lendario)!important}
-.heroi .nivel{display:inline-block;margin-top:10px;padding:3px 12px;font:700 14px Cinzel,serif;color:var(--ouro2);border:1px solid var(--bronze)}
+.heroi .nivel{display:inline-block;align-self:center;margin-top:10px;padding:3px 12px;font:700 14px Cinzel,serif;color:var(--ouro2);border:1px solid var(--bronze)}
 .atributos{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:16px;text-align:left}
 .atributos div{display:flex;justify-content:space-between;gap:6px;font-size:14.5px;color:#cdbba6;border-bottom:1px dotted #3a2821;padding:2px 0}
 .atributos b{font-weight:700;color:var(--osso)}
@@ -283,6 +284,12 @@ footer b{color:var(--ouro);font-family:Cinzel,serif}
 .arv-dica .peguei{color:var(--ok);font-weight:700;margin-top:4px}
 .arv-carrega{position:absolute;inset:0;display:grid;place-items:center;color:var(--cinza);font:700 16px Cinzel,serif;z-index:1}
 .arv-resumo{margin-top:10px;color:#cdbba6;font-size:14.5px}
+.comu{margin:6px 0 26px}
+.comu .gbusca select{min-width:170px}
+.comu .card .gema{font-size:15px}
+.comu .fontes{margin:12px 0 0;color:#8a7461;font-size:13.5px}
+.comu .fontes b{color:var(--cinza);font-weight:700}
+.comu .mais{display:flex;justify-content:center;margin-top:14px}
 .arv-resumo b{color:var(--ouro2)}
 
 @media(max-width:1200px){.colar,.ficha{grid-template-columns:1fr}}
@@ -473,7 +480,7 @@ function filtros(){
   if(x.view!=='builds'){
     busca.hidden=true;
     const nota={glitchs:'Glitchs: a lista guardada atualiza sozinha e os botões buscam na hora.',youtube:'Vídeos em português primeiro. Escolha a categoria nas lâminas acima da lista.',
-      filtros:'Filtros de loot: editores, filtros prontos e o passo a passo.',pob:'Cole o código do Path of Building: a ficha e a árvore aparecem ao lado. Tudo roda no seu navegador.'}[x.view]||'';
+      filtros:'Filtros de loot: editores, filtros prontos e o passo a passo.',pob:'Cole o código do Path of Building ou escolha uma build da comunidade: a ficha e a árvore aparecem logo abaixo. Tudo roda no seu navegador.'}[x.view]||'';
     lado.innerHTML=`<p class="lado-nota largo">${esc(nota)} Os filtros de classe e tier ficam na aba <b>Builds</b>.</p>`;return}
   busca.hidden=false;
   const dados=DADOS(),noSite=dados.filter(i=>x.site==='todos'||i.s===x.site),cont=s=>dados.filter(i=>s==='todos'||i.s===s).length;
@@ -811,6 +818,15 @@ function pobHtml(){
       <li>Clique em <b>Generate</b> e depois em <b>Copy</b>.</li>
       <li>Cole aqui. O link do <b>pobb.in</b> também serve quando o PC do Geralt está ligado.</li></ol></div>
   </div>
+  <div class="comu" id="comunidade">
+    <h2>Builds da comunidade <small>com código do Path of Building · um clique abre na ficha e na árvore</small></h2><div class="fio"></div>
+    <div class="gbusca"><select id="ccls" aria-label="Classe"></select><select id="casc" aria-label="Ascendência"></select>
+      <input id="cq" type="search" placeholder="Procurar (ex.: lich, blood mage, venom)" maxlength="40" aria-label="Procurar build da comunidade">
+      <button type="button" class="btn" id="cforca">↻ Forçar busca agora</button></div>
+    <div class="gmsg" id="cmsg" role="status" aria-live="polite">Carregando as builds da comunidade…</div>
+    <div class="grade" id="clista"></div><div class="mais" id="cmais" hidden><button type="button" class="btn ghost" id="cmaisb">Mostrar mais</button></div>
+    <p class="fontes" id="cfontes"></p>
+  </div>
   <div class="ficha" id="ficha" hidden>
     <article class="card heroi"><div class="selo-h" id="f-selo">?</div><h3 id="f-asc"></h3><div class="tipo" id="f-classe"></div><span class="nivel" id="f-nivel"></span>
       <div class="atributos" id="f-attr"></div><div class="dps"><small>Dano por segundo da habilidade principal</small><strong id="f-dps">—</strong></div></article>
@@ -841,7 +857,7 @@ function desenharP(){
   filtros();
   if(!PB.el){PB.el=document.createElement('div');PB.el.innerHTML=pobHtml();ligarPob(PB.el)}
   main.replaceChildren(PB.el);
-  carregarArvore();
+  carregarComunidade();carregarArvore();
   requestAnimationFrame(()=>{AV.ajusta=AV.ajusta||!AV.vistaFeita;pedir()});
 }
 function pobMsg(t,tipo){const m=$('pmsg');m.className='msg '+(tipo||'');m.textContent=t}
@@ -853,6 +869,7 @@ function ligarPob(el){
     const it=(P&&P.itens)||[];x.view='builds';x.site='todos';x.cls=it.some(i=>i.c===f.classe)?f.classe:'todas';x.asc=(x.cls!=='todas'&&it.some(i=>i.asc===f.asc))?f.asc:'todas';
     setHash();desenhar();scrollTo({top:0})});
   ligarArvore(el);
+  ligarComunidade(el);
 }
 async function lerPob(){
   let t=$('pcod').value.trim();
@@ -879,8 +896,10 @@ function mostrarFicha(f){
   $('f-attr').innerHTML=[['Life','Vida'],['EnergyShield','Escudo'],['Mana','Mana'],['Spirit','Espírito']].filter(([k])=>st[k]).map(([k,n])=>`<div><span>${n}</span><b>${fmt(st[k])}</b></div>`).join('')
     +res('FireResist','fogo','Fogo')+res('ColdResist','gelo','Gelo')+res('LightningResist','raio','Raio')+(st.ChaosResist!=null?`<div class="caos"><span>Caos</span><b>${esc(st.ChaosResist)}%</b></div>`:'');
   const dps=st.CombinedDPS||st.TotalDPS||st.FullDPS;$('f-dps').textContent=dps?fmt(dps):'—';
-  $('f-gemas').innerHTML=f.grupos.map(g=>`<div class="grupo-gema">${g.map(x=>`<span class="gem ${x.s?'sup':'ativa'}${x.p?' principal':''}">${esc(x.n)}${x.lv?`<span class="lv">${esc(x.lv)}</span>`:''}</span>`).join('')}</div>`).join('')||'<p class="tipo">Nenhuma gema encontrada.</p>';
-  $('f-itens').innerHTML=f.itens.map(([slot,r,n,base])=>`<div><small>${esc(slot)}</small><span class="r-${esc(r)}">${esc(n)}</span>${base?`<small>${esc(base)}</small>`:''}</div>`).join('')||'<p class="tipo">Nenhum item equipado.</p>';
+  if(f.parcial){$('f-gemas').innerHTML=`<p class="tipo">Esta build veio do planner do ${esc(f.parcial)}: ele traz só a árvore de passivas. As gemas e os itens estão no guia original.</p>`;
+    $('f-itens').innerHTML=f.u?`<p class="tipo"><a href="${esc(f.u)}" target="_blank" rel="noopener">Abrir o guia original ↗</a></p>`:'';}
+  else $('f-gemas').innerHTML=f.grupos.map(g=>`<div class="grupo-gema">${g.map(x=>`<span class="gem ${x.s?'sup':'ativa'}${x.p?' principal':''}">${esc(x.n)}${x.lv?`<span class="lv">${esc(x.lv)}</span>`:''}</span>`).join('')}</div>`).join('')||'<p class="tipo">Nenhuma gema encontrada.</p>';
+  if(!f.parcial)$('f-itens').innerHTML=f.itens.map(([slot,r,n,base])=>`<div><small>${esc(slot)}</small><span class="r-${esc(r)}">${esc(n)}</span>${base?`<small>${esc(base)}</small>`:''}</div>`).join('')||'<p class="tipo">Nenhum item equipado.</p>';
   const m=((P&&P.meta)||[]).map(x=>[x.asc,pctN(x.pct),x.c]);
   if(m.length){
     const lista=m.slice(0,7),achou=m.find(x=>x[0]===f.asc);if(f.asc&&!lista.some(x=>x[0]===f.asc))lista.push(achou||[f.asc,0,f.classe]);
@@ -893,12 +912,94 @@ function mostrarFicha(f){
   if(st.Life!=null&&(st.Life||0)+(st.EnergyShield||0)<4000)d.push('Pouca vida e pouco escudo somados. Os chefes do fim do jogo matam com um golpe.');
   const pos=m.findIndex(x=>x[0]===f.asc);if(pos>=0)d.push(`A ${f.asc} é a ${pos+1}ª mais jogada da liga: tem bastante guia e vídeo para comparar.`);
   if(!f.nos.length)d.push('Esse código não trouxe os pontos da árvore de passivas.');
+  if(f.parcial)d.push('Sem os números do Path of Building (vida, resistências e dano): para ver tudo, abra a build no Path of Building e cole o código aqui.');
   if(!d.length)d.push('Nada fora do lugar nas resistências e na defesa.');
+  $('f-dps').parentNode.hidden=!!f.parcial;
   $('f-dicas').innerHTML=d.map(x=>`<li>${esc(x)}</li>`).join('');
   $('ficha').hidden=false;
   AV.cls=f.classe;AV.asc=f.asc;AV.pegos=new Set(f.nos);AV.minha=true;botoesArv();
   if(AV.d){marcarInicios();resumoArv();verMinha()}
   $('ficha').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+/* ---------- Builds da comunidade (PoB): lista guardada a cada 3 h pelo PC do Geralt (comunidade_pob.py) ---------- */
+const CM={d:null,tentou:false,cls:'',asc:'',q:'',ver:24,busy:false,msg:'',tipo:'',cd:0};
+const URL_CM=()=>API?API+'/builds/comunidade.json':'comunidade.json';
+async function carregarComunidade(forcado){
+  if(CM.tentou&&!forcado)return pintarComunidade();CM.tentou=true;
+  try{const r=await fetch(forcado?URL_CM():'comunidade.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.itens&&j.itens.length)CM.d=j}}catch(_){}
+  if(!CM.d&&!forcado&&API){try{const r=await fetch(URL_CM(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.itens)CM.d=j}}catch(_){}}
+  pintarComunidade();
+}
+function listaComunidade(){
+  const k=sem(CM.q.trim());
+  return ((CM.d&&CM.d.itens)||[]).filter(i=>(!CM.cls||i.c===CM.cls)&&(!CM.asc||i.asc===CM.asc)
+    &&(!k||k.split(/\s+/).every(w=>{const t=sem([i.nome,i.c,CLS_P[i.c],i.asc,i.origem].join(' '));return t.includes(w)||(TRAD_P[w]&&t.includes(TRAD_P[w]))})));
+}
+function pintarComunidade(){
+  const el=PB.el;if(!el)return;const it=(CM.d&&CM.d.itens)||[];
+  const cs=[...new Set(it.map(i=>i.c).filter(Boolean))].sort((a,b)=>(CLS_P[a]||a).localeCompare(CLS_P[b]||b));
+  if(CM.cls&&!cs.includes(CM.cls))CM.cls='';
+  const as=[...new Set(it.filter(i=>!CM.cls||i.c===CM.cls).map(i=>i.asc).filter(Boolean))].sort();
+  if(CM.asc&&!as.includes(CM.asc))CM.asc='';
+  el.querySelector('#ccls').innerHTML=`<option value="">Todas as classes</option>`+cs.map(c=>`<option value="${esc(c)}"${c===CM.cls?' selected':''}>${esc(CLS_P[c]||c)}</option>`).join('');
+  el.querySelector('#casc').innerHTML=`<option value="">Todas as ascendências</option>`+as.map(a=>`<option value="${esc(a)}"${a===CM.asc?' selected':''}>${esc(a)}</option>`).join('');
+  const l=listaComunidade(),vis=l.slice(0,CM.ver);
+  el.querySelector('#clista').innerHTML=vis.map(cardC).join('')||(it.length?'<div class="vazio"><b>Nada encontrado</b>Tente outra classe ou tire a busca.</div>':'');
+  el.querySelector('#cmais').hidden=l.length<=CM.ver;
+  const m=el.querySelector('#cmsg');
+  m.textContent=CM.msg||(it.length?`${it.length} builds guardadas em ${CM.d.atualizado||'—'}. A lista atualiza sozinha a cada 3 horas; o botão pede ao PC do Geralt para buscar agora.`:'A lista das builds da comunidade ainda não foi guardada. Clique em Forçar busca agora com o PC do Geralt ligado.');
+  m.className='gmsg '+(CM.tipo==='erro'?'msg erro':CM.tipo==='ok'?'msg ok':CM.tipo==='aviso'?'aviso':'');
+  const fo=(CM.d&&CM.d.fontes)||{},NF={youtube:'YouTube (descrição dos vídeos dos canais)',maxroll:'Maxroll (planner)',reddit:'Reddit',poeninja_personagens:'poe.ninja (personagens)',mobalytics:'Mobalytics'};
+  el.querySelector('#cfontes').innerHTML=Object.keys(fo).length?'<b>Fontes:</b> '+Object.entries(fo).map(([k,v])=>`${esc(NF[k]||k)}: ${esc(String(v).replace(/^fora: /,'fora, '))}`).join(' · '):'';
+  const b=el.querySelector('#cforca'),cd=CM.cd-Date.now();
+  b.disabled=CM.busy||cd>0;b.classList.toggle('load',CM.busy);b.textContent=CM.busy?'Buscando…':cd>0?'Disponível em '+fmtEspera(cd):'↻ Forçar busca agora';
+}
+function cardC(i){
+  const so=!i.codigo&&(i.nos||[]).length,dt=dataBr(i.data);
+  return `<article class="card"><div class="corpo"><div class="topo"><span class="gema tX" aria-hidden="true">${esc((i.asc||i.c||'?').slice(0,1))}</span><div><h3 class="lend">${esc(i.nome||'Build')}</h3>
+    <div class="tipo">${esc(CLS_P[i.c]||i.c||'')}${i.asc?' · '+esc(i.asc):''}${i.nivel?' · nível '+esc(i.nivel):''}</div></div></div><hr>
+    <div class="meta"><span class="site">${esc(i.origem||i.fonte||'')}</span>${dt?`<span>${esc(dt)}</span>`:''}</div>
+    <div class="meta">${so?'<span class="etq">Só a árvore</span>':'<span class="etq meta1">Código do PoB</span>'}</div>
+    <div class="acoes"><button type="button" class="btn prim" data-cabrir="${esc(i.id)}">Abrir na ficha</button>${i.u?`<a class="btn" href="${esc(i.u)}" target="_blank" rel="noopener">${i.fonte==='youtube'?'▶ Vídeo':'Fonte'} ↗</a>`:''}</div></div></article>`;
+}
+async function abrirComunidade(id){
+  const i=((CM.d&&CM.d.itens)||[]).find(x=>x.id===id);if(!i)return;
+  try{
+    let f;
+    if(i.codigo){if(!('DecompressionStream' in window))throw new Error('velho');f=lerXml(await decodificar(i.codigo))}
+    else f={classe:i.c||'',asc:i.asc||'',nivel:i.nivel||'?',st:{},grupos:[],itens:[],nos:(i.nos||[]).map(Number).filter(x=>x>0),parcial:(i.origem||'Maxroll').split(' · ')[0],u:i.u};
+    pobMsg(`Aberta: ${i.nome}${i.origem?' ('+i.origem+')':''}.`,'ok');mostrarFicha(f);
+  }catch(err){pobMsg(err.message==='velho'?'Seu navegador é antigo demais para ler o código. Atualize o navegador.':'Essa build não abriu. Tente outra da lista.','erro');$('comunidade').scrollIntoView({block:'start'})}
+}
+async function forcarComunidade(){
+  if(CM.busy||CM.cd>Date.now())return;
+  Object.assign(CM,{busy:true,msg:'Pedindo ao Geralt para buscar as builds da comunidade…',tipo:''});pintarComunidade();
+  try{
+    const r=await fetch(`${API}/builds/poe2/comunidade/forcar`,{cache:'no-store'});let j={};try{j=await r.json()}catch(_){}
+    if(r.status===503||(!r.ok&&r.status>=500))throw new Error('off');
+    if(r.status===429){Object.assign(CM,{msg:'Calma: muitas buscas seguidas. Espere um minutinho e tente de novo.',tipo:'aviso'});return}
+    if(!r.ok||!j.ok){Object.assign(CM,{msg:'Não deu certo: '+(j.erro||'resposta estranha')+'.',tipo:'erro'});return}
+    if(j.status==='desligado'){Object.assign(CM,{msg:'O botão de forçar busca está desligado pelo dono agora. A lista continua atualizando sozinha.',tipo:'aviso'});return}
+    if(j.status==='recente'){CM.cd=Date.now()+(j.espera_s||0)*1000;Object.assign(CM,{msg:`A lista foi buscada há pouco. Disponível de novo em ${fmtEspera((j.espera_s||0)*1000)}.`,tipo:'aviso'});
+      const t=setInterval(()=>{pintarComunidade();if(CM.cd<=Date.now())clearInterval(t)},1000);return}
+    const ini=Date.now();
+    for(let n=0;n<72;n++){
+      await sleep(5000);let e2=null;try{e2=await(await fetch(`${API}/builds/poe2/comunidade/estado`,{cache:'no-store'})).json()}catch(_){}
+      if(e2&&e2.ok&&!e2.rodando){await carregarComunidade(true);
+        Object.assign(CM,e2.ultimo_ok===false?{msg:'A busca terminou com erro. Continua valendo a última lista guardada.',tipo:'erro'}:{msg:`Pronto! ${((CM.d&&CM.d.itens)||[]).length} builds, atualizado em ${e2.atualizado||'agora'}.`,tipo:'ok'});return}
+      CM.msg=`Buscando nas fontes… (${Math.round((Date.now()-ini)/1000)} s)`;pintarComunidade();
+    }
+    Object.assign(CM,{msg:'A busca está demorando mais que o normal. Volte daqui a pouco e recarregue a página.',tipo:'aviso'});
+  }catch(err){Object.assign(CM,{msg:'O PC do Geralt está desligado ou fora do ar agora, então não dá para buscar. A lista guardada continua valendo.',tipo:'erro'})}
+  finally{CM.busy=false;pintarComunidade()}
+}
+function ligarComunidade(el){
+  el.querySelector('#ccls').addEventListener('change',ev=>{CM.cls=ev.target.value;CM.asc='';CM.ver=24;CM.msg='';pintarComunidade()});
+  el.querySelector('#casc').addEventListener('change',ev=>{CM.asc=ev.target.value;CM.ver=24;CM.msg='';pintarComunidade()});
+  let t;el.querySelector('#cq').addEventListener('input',ev=>{clearTimeout(t);t=setTimeout(()=>{CM.q=ev.target.value;CM.ver=24;CM.msg='';pintarComunidade()},150)});
+  el.querySelector('#cforca').addEventListener('click',forcarComunidade);
+  el.querySelector('#cmaisb').addEventListener('click',()=>{CM.ver+=24;pintarComunidade()});
+  el.querySelector('#clista').addEventListener('click',ev=>{const b=ev.target.closest('[data-cabrir]');if(b)abrirComunidade(b.dataset.cabrir)});
 }
 /* ---------- árvore de passivas (canvas; dados do PathOfBuilding-PoE2, MIT) ---------- */
 const AV={d:null,idx:null,carregando:false,erro:false,s:0.03,ox:0,oy:0,pegos:new Set(),asc:'',cls:'',img:null,imgOk:false,hover:null,achados:null,raf:0,vistaFeita:false,ajusta:false,lim:null};
@@ -988,8 +1089,8 @@ function pintarArvore(){
     if(!det){const p=on?litF:(outra?dimO:dimF);p.moveTo(n[1]+r,n[2]);p.arc(n[1],n[2],r*1.25,0,Math.PI*2);if(qa&&qa.has(n[0])){achF.moveTo(n[1]+r*3,n[2]);achF.arc(n[1],n[2],r*3,0,Math.PI*2)}continue}
     x.beginPath();x.arc(n[1],n[2],r,0,Math.PI*2);x.fillStyle='#0d0907';x.fill();
     const k=ic&&n[7]>=0?ic[n[7]]:null;
-    if(k){x.save();x.beginPath();x.arc(n[1],n[2],r*.86,0,Math.PI*2);x.clip();x.drawImage(AV.img,k[0],k[1],k[2],k[3],n[1]-r*.92,n[2]-r*.92,r*1.84,r*1.84);x.restore()}
-    if(!on){x.beginPath();x.arc(n[1],n[2],r*.88,0,Math.PI*2);x.fillStyle=outra?'rgba(5,3,2,.82)':'rgba(8,5,4,.6)';x.fill()}
+    if(k){x.save();x.beginPath();x.arc(n[1],n[2],r*.86,0,Math.PI*2);x.clip();if(!on)x.filter='grayscale(.85) brightness(.7)';x.drawImage(AV.img,k[0],k[1],k[2],k[3],n[1]-r*.92,n[2]-r*.92,r*1.84,r*1.84);x.restore()}
+    if(!on){x.beginPath();x.arc(n[1],n[2],r*.88,0,Math.PI*2);x.fillStyle=outra?'rgba(5,3,2,.82)':'rgba(8,5,4,.5)';x.fill()}
     x.beginPath();x.arc(n[1],n[2],r,0,Math.PI*2);
     const cor=on?(n[3]==='K'?'#ff9a4a':n[3]==='J'?'#9fd0ff':'#f0d08a'):(n[3]==='K'?'#6a4a2c':n[3]==='N'?'#6b5638':n[3]==='J'?'#3b5168':n[3]==='S'||n[3]==='s'?'#7a3a22':'#4a3c30');
     x.strokeStyle=cor;x.lineWidth=(n[3]==='N'||n[3]==='K'||n[3]==='S'?Math.max(6,1.6/s):Math.max(4,1.2/s))*(on?1.3:1);x.stroke();
