@@ -153,6 +153,12 @@ html[data-jogo=poe2] .btn.prim{--b1:#b4521f;--b2:#5a200c}
 .mini .play span{width:56px;height:38px;background:rgba(163,35,26,.92);display:grid;place-items:center;border:1px solid var(--ouro);clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%);transition:transform .15s}
 .mini:hover .play span{transform:scale(1.08)}
 .mini .play span::before{content:"";border-left:15px solid #fff0d6;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.mini.arte img{object-position:50% 22%;filter:saturate(.95) contrast(1.05)}
+html[data-jogo=d4] .mini.arte img,html:not([data-jogo=poe2]) .mini.arte img{object-position:50% 30%}
+.mini.arte::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(transparent,rgba(10,6,5,.88))}
+.mini.arte .rotulo{position:absolute;left:12px;bottom:9px;z-index:1;font:700 15px Cinzel,serif;color:#f0d08a;text-shadow:0 1px 3px #000}
+.mini.arte:hover img{filter:saturate(1.05) contrast(1.08)}
+.mini.arte.sem-arte{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3a1512,#120807 70%)}
 .mini.vazia{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3a1512,#120807 70%)}
 html[data-jogo=poe2] .mini.vazia{background:radial-gradient(circle at 50% 40%,#33241a,#100d0b 70%)}
 .mini.vazia b{font:900 46px Cinzel,serif;color:rgba(201,163,90,.35)}
@@ -500,10 +506,16 @@ function filtros(){
 function bate(i,k){if(!k)return true;const tr=jogo==='poe2'?TRAD_P:TRAD;
   const txt=sem([i.n,i.c,CL()[i.c],i.asc,i.a,sn(i.s),i.t&&'tier '+i.t,i.cat,(i.v||[]).map(v=>v[0]).join(' ')].join(' '));
   return k.split(/\s+/).every(w=>txt.includes(w)||(tr[w]&&txt.includes(tr[w])))}
+/* 17/12 (dono): build sem video ganha a arte do personagem (classe/ascensao) no quadro do video; quando a build ganhar video,
+   a miniatura do video volta sozinha (a escolha e feita na hora de mostrar). Artes: PoE2 do Path of Building, D4 do site da Blizzard. */
+const ARTES=new Set(['d4-barbarian','d4-druid','d4-necromancer','d4-paladin','d4-rogue','d4-sorcerer','d4-spiritborn','d4-warlock','poe2-abyssal-lich','poe2-acolyte-of-chayula','poe2-amazon','poe2-assassin','poe2-blood-mage','poe2-chronomancer','poe2-deadeye','poe2-disciple-of-varashta','poe2-druid','poe2-duelist','poe2-gemling-legionnaire','poe2-huntress','poe2-infernalist','poe2-infiltrator','poe2-invoker','poe2-knight','poe2-lich','poe2-martial-artist','poe2-master-at-arms','poe2-mercenary','poe2-monk','poe2-oracle','poe2-pathfinder','poe2-ranger','poe2-ritualist','poe2-shadow','poe2-shaman','poe2-smith-of-kitava','poe2-sorceress','poe2-spirit-walker','poe2-stormweaver','poe2-tactician','poe2-titan','poe2-warbringer','poe2-warrior','poe2-witch','poe2-witchhunter']);
+const slugA=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function arteClasse(i){const p=jogo==='poe2'?'poe2-':'d4-';for(const n of [i.asc,i.c]){const k=p+slugA(n);if(n&&ARTES.has(k))return 'img/classe-'+k+'.webp'}return ''}
 function card(i){
   const vids=(i.v||[]).filter(v=>v[1]),agora=(i.v||[]).find(v=>/currently play|jogando agora/i.test(v[0]));
   const pri=(agora&&agora[1]?agora:vids[0]),link=(agora&&agora[2])||i.u,cn=CL()[i.c]||i.c||'';
   const mini=pri?`<a class="mini" href="${esc(yt(pri[1]))}" target="_blank" rel="noopener" aria-label="Ver o vídeo de ${esc(i.n)}"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(pri[1])}/mqdefault.jpg" alt=""><span class="play"><span></span></span></a>`
+    :arteClasse(i)?`<a class="mini arte" href="${esc(link)}" target="_blank" rel="noopener" aria-label="Abrir a build ${esc(i.n)}"><img loading="lazy" src="${arteClasse(i)}" alt="" onerror="this.parentNode.classList.add('sem-arte');this.remove()"><span class="rotulo">${esc(i.asc||cn)}</span></a>`
     :`<div class="mini vazia"><b>${esc((i.asc||cn||'?').slice(0,1))}</b><em>Sem vídeo</em></div>`;
   const comVars=jogo==='poe2'?(i.v||[]).length>1:(i.s==='d4builds'&&(i.v||[]).length>1);
   const vars=comVars?`<div class="vars">${i.v.map(v=>`<a class="${/currently play/i.test(v[0])?'agora':''}" href="${esc(v[2]||yt(v[1]))}" target="_blank" rel="noopener">${esc(v[0].replace(/\(Currently Play\w*\)/i,'(jogando agora)'))}${v[1]?' ▶':''}</a>`).join('')}</div>`:'';
@@ -512,7 +524,7 @@ function card(i){
   const etq=(i.m?`<span class="etq meta1" title="Presença no meta do momento">meta ${esc(String(i.m).replace(/%$/,''))}%</span>`:'')+(catn?`<span class="etq">${esc(catn)}</span>`:'');
   return `<article class="card">${mini}<div class="corpo"><div class="topo"><span class="gema t${i.t||'X'}" title="${i.t?'Tier '+esc(i.t):'Sem tier'}">${esc(i.t||'–')}</span><div><h3 class="lend">${esc(i.n)}</h3><div class="tipo">${esc(cn)}${i.asc?' · '+esc(i.asc):''}${i.t?' · tier '+esc(i.t):''}</div></div></div><hr>
     <div class="meta"><span class="site">${esc(sn(i.s))}</span>${i.a?`<span>por ${esc(i.a)}</span>`:''}${extra?`<span>${esc(extra)}</span>`:''}</div>${etq?`<div class="meta">${etq}</div>`:''}${vars}
-    <div class="acoes"><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Abrir build</a>${pri?`<a class="btn prim" href="${esc(yt(pri[1]))}" target="_blank" rel="noopener">▶ Vídeo</a>`:'<span class="btn sem">Sem vídeo</span>'}</div></div></article>`;
+    <div class="acoes"><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Abrir build</a>${pri?`<a class="btn prim" href="${esc(yt(pri[1]))}" target="_blank" rel="noopener">▶ Vídeo</a>`:''}</div></div></article>`;
 }
 function faixaMeta(){
   const m=(P&&P.meta)||[];if(jogo!=='poe2'||!m.length)return '';
