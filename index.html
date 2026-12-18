@@ -429,18 +429,19 @@ function cardV(x){
     <div class="acoes"><a class="btn prim" href="${esc(yt(x.id))}" target="_blank" rel="noopener">▶ Ver no YouTube</a></div></div></article>`;
 }
 const porData=l=>l.slice().sort((a,b)=>String(b.data||'').localeCompare(String(a.data||'')));
+const vrGuardados=()=>((P&&P.videos&&P.videos.itens)||[]);
 function recentesHtml(){
   return `<section class="cap" id="recentes"><h2>Vídeos de build mais recentes <small>canais de criadores de PoE2</small></h2><p class="desc">Os vídeos de build mais novos dos canais acompanhados pelo Geralt, o mais recente primeiro. Os em português aparecem marcados.</p><div class="orn"></div>
     <div class="gbusca"><button type="button" class="btn prim${VR.busy?' load':''}" id="vrbtn2"${VR.busy?' disabled':''}>${VR.busy?'Buscando os vídeos…':'Buscar os vídeos mais recentes'}</button></div>
-    <div class="gmsg" role="status" aria-live="polite">${esc(VR.msg||'Clique para o Geralt listar agora os vídeos novos.')}</div>
-    <div class="grade">${VR.res?(porData(VR.res).map(cardV).join('')||'<div class="vazio"><b>Nada achado</b>Nenhum vídeo recente encontrado.</div>'):''}</div></section>`;
+    <div class="gmsg" role="status" aria-live="polite">${esc(VR.msg||(vrGuardados().length?`Lista guardada em ${(P.videos||{}).atualizado||'—'}. Atualiza sozinha a cada 3 horas; o botão busca agora.`:'Clique para o Geralt listar agora os vídeos novos.'))}</div>
+    <div class="grade">${(()=>{const l=VR.res||vrGuardados();return (VR.res||l.length)?(porData(l).map(cardV).join('')||'<div class="vazio"><b>Nada achado</b>Nenhum vídeo recente encontrado.</div>'):''})()}</div></section>`;
 }
 async function buscarVR(){
   if(VR.busy)return;VR.busy=true;VR.msg='';desenhar();
   try{const r=await fetch(`${API}/builds/poe2/videos?n=20`,{cache:'no-store'});const j=await r.json();
     if(r.status===429)throw new Error('calma');if(!j.ok)throw new Error(j.erro||'erro');
     VR.res=j.itens||[];VR.msg=`${VR.res.length} vídeo${VR.res.length===1?'':'s'} de build, buscados agora.`;
-  }catch(err){VR.msg=err.message==='calma'?'Calma: muitas buscas seguidas. Tente de novo em um minuto.':'A busca ao vivo só funciona com o PC do Geralt ligado. Tente de novo mais tarde.'}
+  }catch(err){VR.msg=err.message==='calma'?'Calma: muitas buscas seguidas. Tente de novo em um minuto.':(vrGuardados().length?`A busca ao vivo só funciona com o PC do Geralt ligado. Mostrando a lista guardada em ${(P.videos||{}).atualizado||'—'}.`:'A busca ao vivo só funciona com o PC do Geralt ligado. Tente de novo mais tarde.')}
   VR.busy=false;desenhar();document.getElementById('recentes')&&document.getElementById('recentes').scrollIntoView({block:'start'});
 }
 function desenharB(){
@@ -640,7 +641,7 @@ document.getElementById('barra').addEventListener('click',aba);
 document.getElementById('extra').addEventListener('click',aba);
 main.addEventListener('click',ev=>{
   const f=ev.target.closest('[data-forca]');if(f){forcar(f.dataset.forca);return}
-  if(ev.target.closest('#vrbtn')){const r=document.getElementById('recentes');if(r)r.scrollIntoView({behavior:'smooth',block:'start'});if(!VR.res)buscarVR();return}
+  if(ev.target.closest('#vrbtn')){const r=document.getElementById('recentes');if(r)r.scrollIntoView({behavior:'smooth',block:'start'});if(!VR.res&&!vrGuardados().length)buscarVR();return}
   if(ev.target.closest('#vrbtn2')){buscarVR();return}
   const m=ev.target.closest('[data-meta]');if(m){const [c,a]=m.dataset.meta.split('|'),x=e();if(x.asc===a&&x.cls===c){x.cls='todas';x.asc='todas'}else{x.cls=c;x.asc=a}desenhar();return}
   const c=ev.target.closest('.chip');if(c&&c.dataset.ft!==undefined){aba(ev)}
